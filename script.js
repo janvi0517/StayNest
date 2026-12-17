@@ -56,6 +56,52 @@ if (DB.get("v", 1) < 2) {
     DB.set("reviews", DB.get("reviews", []));
     DB.set("v", 2);
 }
+
+// ======================= Real countries and regions =======================
+let regions = [
+    { name: "Europe", icon: "fa-landmark" }, { name: "Asia", icon: "fa-mountain-sun" }, { name: "Middle East", icon: "fa-sun" },
+    { name: "North America", icon: "fa-city" }, { name: "South America", icon: "fa-tree" }, { name: "Africa", icon: "fa-paw" }, { name: "Oceania", icon: "fa-umbrella-beach" }
+];
+// code | name | region | popular places | other names people type
+let countries = [
+    "fr|France|Europe|Paris,Chamonix,Nice,Lyon|", "it|Italy|Europe|Rome,Como,Florence,Venice,Amalfi|", "es|Spain|Europe|Barcelona,Madrid,Seville,Ibiza|", "pt|Portugal|Europe|Lisbon,Porto,Algarve|",
+    "gb|United Kingdom|Europe|London,Cotswolds,Edinburgh|UK,England,Britain", "de|Germany|Europe|Berlin,Munich,Hamburg|", "ch|Switzerland|Europe|Lucerne,Zermatt,Zurich|", "gr|Greece|Europe|Santorini,Athens,Crete,Mykonos|",
+    "nl|Netherlands|Europe|Amsterdam,Rotterdam|Holland", "at|Austria|Europe|Vienna,Salzburg,Innsbruck|", "no|Norway|Europe|Lofoten,Bergen,Oslo|", "se|Sweden|Europe|Stockholm,Gothenburg|",
+    "dk|Denmark|Europe|Copenhagen|", "is|Iceland|Europe|Reykjavik,Vik|", "ie|Ireland|Europe|Dublin,Galway|", "hr|Croatia|Europe|Dubrovnik,Split|", "cz|Czechia|Europe|Prague|Czech Republic",
+    "tr|Turkey|Europe|Istanbul,Cappadocia,Antalya|", "fi|Finland|Europe|Lapland,Helsinki|", "be|Belgium|Europe|Brussels,Bruges|", "pl|Poland|Europe|Krakow,Warsaw|",
+    "in|India|Asia|Goa,Manali,Udaipur,Jaipur,Munnar,Rishikesh|Bharat", "jp|Japan|Asia|Tokyo,Kyoto,Hokkaido,Osaka|", "th|Thailand|Asia|Bangkok,Phuket,Chiang Mai|", "id|Indonesia|Asia|Ubud,Bali,Lombok|",
+    "vn|Vietnam|Asia|Hanoi,Hoi An,Da Nang|", "sg|Singapore|Asia|Singapore|", "my|Malaysia|Asia|Kuala Lumpur,Langkawi|", "kr|South Korea|Asia|Seoul,Jeju,Busan|Korea", "lk|Sri Lanka|Asia|Galle,Ella,Kandy|",
+    "np|Nepal|Asia|Kathmandu,Pokhara|", "mv|Maldives|Asia|Male,Maafushi|", "ph|Philippines|Asia|Palawan,Cebu,Boracay|", "bt|Bhutan|Asia|Paro,Thimphu|", "cn|China|Asia|Shanghai,Beijing|",
+    "ae|United Arab Emirates|Middle East|Dubai,Abu Dhabi|UAE,Emirates", "jo|Jordan|Middle East|Petra,Amman|", "om|Oman|Middle East|Muscat|", "qa|Qatar|Middle East|Doha|",
+    "us|United States|North America|New York,Aspen,Los Angeles,Miami|USA,US,America", "ca|Canada|North America|Banff,Vancouver,Toronto|", "mx|Mexico|North America|Tulum,Mexico City,Oaxaca|",
+    "cr|Costa Rica|North America|Tamarindo,Monteverde|", "cu|Cuba|North America|Havana|", "jm|Jamaica|North America|Montego Bay|",
+    "br|Brazil|South America|Rio de Janeiro,Florianopolis,Sao Paulo|", "ar|Argentina|South America|Buenos Aires,Patagonia|", "cl|Chile|South America|Santiago,Atacama|", "pe|Peru|South America|Cusco,Lima|", "co|Colombia|South America|Medellin,Cartagena|",
+    "za|South Africa|Africa|Cape Town,Kruger|", "ma|Morocco|Africa|Marrakech,Chefchaouen|", "eg|Egypt|Africa|Cairo,Luxor|", "ke|Kenya|Africa|Nairobi,Maasai Mara|", "tz|Tanzania|Africa|Zanzibar,Serengeti|", "mu|Mauritius|Africa|Grand Baie|", "na|Namibia|Africa|Windhoek|",
+    "au|Australia|Oceania|Sydney,Melbourne,Byron Bay|", "nz|New Zealand|Oceania|Queenstown,Auckland|", "fj|Fiji|Oceania|Nadi|"
+].map(function(s) {
+    let a = s.split("|");
+    return { code: a[0], name: a[1], region: a[2], places: a[3].split(","), alias: (a[4] || "").split(",").filter(Boolean) };
+});
+function regionOf(countryName) { let c = countries.find(function(x) { return x.name === countryName; }); return c ? c.region : ""; }
+function aliasesOf(countryName) { let c = countries.find(function(x) { return x.name === countryName; }); return c ? c.alias.join(" ") : ""; }
+// Real flag pictures (they need internet; the country code shows if they cannot load)
+function flagImg(code) { return '<img class="flag" src="https://flagcdn.com/w160/' + code + '.png" alt="" loading="lazy" onerror="this.style.display=\'none\'">'; }
+
+
+// Version 3: more countries, categories for filtering, full country names
+if (DB.get("v", 1) < 3) {
+    let list = DB.get("properties", []);
+    let have = list.map(function(p) { return p.id; });
+    let oldTags = { P1: ["cabins", "mountains"], P2: ["lakeside", "views"], P3: ["views", "mountains"], P4: ["lakeside", "countryside"], P5: ["mountains", "cabins"], P6: ["city"], P7: ["cabins", "countryside"], P8: ["countryside"], P9: ["views", "countryside"] };
+    list.forEach(function(p) {
+        if (!p.tags) p.tags = oldTags[p.id] || [];
+        if (p.country === "USA") p.country = "United States";
+        if (p.country === "UK") p.country = "United Kingdom";
+    });
+    [{"id": "P10", "name": "Santorini Cliff House", "city": "Santorini", "country": "Greece", "price": 290, "beds": 2, "baths": 2, "guests": 4, "scene": "gold", "house": "villa", "tags": ["beach", "views"], "photos": ["p10.jpg", "p10b.jpg", "p10c.jpg"], "desc": "A comfortable stay in Santorini, Greece, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P11", "name": "Goa Palm Villa", "city": "Goa", "country": "India", "price": 95, "beds": 3, "baths": 2, "guests": 6, "scene": "day", "house": "villa", "tags": ["beach"], "photos": ["p11.jpg", "p11b.jpg", "p11c.jpg"], "desc": "A comfortable stay in Goa, India, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P12", "name": "Manali Pine Cabin", "city": "Manali", "country": "India", "price": 70, "beds": 2, "baths": 1, "guests": 4, "scene": "snow", "house": "cabin", "tags": ["mountains", "cabins"], "photos": ["p12.jpg", "p12b.jpg", "p12c.jpg"], "desc": "A comfortable stay in Manali, India, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P13", "name": "Udaipur Lake Haveli", "city": "Udaipur", "country": "India", "price": 120, "beds": 3, "baths": 2, "guests": 6, "scene": "dawn", "house": "villa", "tags": ["lakeside", "views"], "photos": ["p13.jpg", "p13b.jpg", "p13c.jpg"], "desc": "A comfortable stay in Udaipur, India, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P14", "name": "Munnar Tea Estate Cottage", "city": "Munnar", "country": "India", "price": 85, "beds": 2, "baths": 1, "guests": 4, "scene": "forest", "house": "cabin", "tags": ["countryside", "cabins"], "photos": ["p14.jpg", "p14b.jpg", "p14c.jpg"], "desc": "A comfortable stay in Munnar, India, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P15", "name": "Phuket Pool Villa", "city": "Phuket", "country": "Thailand", "price": 140, "beds": 3, "baths": 3, "guests": 6, "scene": "day", "house": "villa", "tags": ["beach"], "photos": ["p15.jpg", "p15b.jpg", "p15c.jpg"], "desc": "A comfortable stay in Phuket, Thailand, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P16", "name": "Bondi Beach House", "city": "Sydney", "country": "Australia", "price": 260, "beds": 3, "baths": 2, "guests": 6, "scene": "day", "house": "villa", "tags": ["beach", "city"], "photos": ["p16.jpg", "p16b.jpg", "p16c.jpg"], "desc": "A comfortable stay in Sydney, Australia, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P17", "name": "Queenstown Lake Lodge", "city": "Queenstown", "country": "New Zealand", "price": 230, "beds": 3, "baths": 2, "guests": 6, "scene": "mist", "house": "cabin", "tags": ["lakeside", "mountains"], "photos": ["p17.jpg", "p17b.jpg", "p17c.jpg"], "desc": "A comfortable stay in Queenstown, New Zealand, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P18", "name": "Marrakech Riad", "city": "Marrakech", "country": "Morocco", "price": 100, "beds": 3, "baths": 2, "guests": 6, "scene": "gold", "house": "villa", "tags": ["city"], "photos": ["p18.jpg", "p18b.jpg", "p18c.jpg"], "desc": "A comfortable stay in Marrakech, Morocco, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P19", "name": "Tulum Jungle Loft", "city": "Tulum", "country": "Mexico", "price": 150, "beds": 1, "baths": 1, "guests": 2, "scene": "forest", "house": "glass", "tags": ["beach", "countryside"], "photos": ["p19.jpg", "p19b.jpg", "p19c.jpg"], "desc": "A comfortable stay in Tulum, Mexico, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P20", "name": "Lofoten Fisherman's Cabin", "city": "Lofoten", "country": "Norway", "price": 200, "beds": 2, "baths": 1, "guests": 4, "scene": "mist", "house": "cabin", "tags": ["cabins", "views"], "photos": ["p20.jpg", "p20b.jpg", "p20c.jpg"], "desc": "A comfortable stay in Lofoten, Norway, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P21", "name": "Cape Town Mountain Loft", "city": "Cape Town", "country": "South Africa", "price": 120, "beds": 2, "baths": 1, "guests": 3, "scene": "dusk", "house": "glass", "tags": ["views", "city"], "photos": ["p21.jpg", "p21b.jpg", "p21c.jpg"], "desc": "A comfortable stay in Cape Town, South Africa, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P22", "name": "Kyoto Machiya Townhouse", "city": "Kyoto", "country": "Japan", "price": 170, "beds": 2, "baths": 1, "guests": 4, "scene": "dawn", "house": "villa", "tags": ["city"], "photos": ["p22.jpg", "p22b.jpg", "p22c.jpg"], "desc": "A comfortable stay in Kyoto, Japan, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P23", "name": "Paris Left Bank Apartment", "city": "Paris", "country": "France", "price": 210, "beds": 1, "baths": 1, "guests": 2, "scene": "dusk", "house": "villa", "tags": ["city"], "photos": ["p23.jpg", "p23b.jpg", "p23c.jpg"], "desc": "A comfortable stay in Paris, France, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P24", "name": "Dubai Marina Sky Apartment", "city": "Dubai", "country": "United Arab Emirates", "price": 180, "beds": 2, "baths": 2, "guests": 4, "scene": "night", "house": "glass", "tags": ["city", "views"], "photos": ["p24.jpg", "p24b.jpg", "p24c.jpg"], "desc": "A comfortable stay in Dubai, United Arab Emirates, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P25", "name": "Reykjavik Northern Cabin", "city": "Reykjavik", "country": "Iceland", "price": 190, "beds": 2, "baths": 1, "guests": 4, "scene": "night", "house": "cabin", "tags": ["cabins", "views"], "photos": ["p25.jpg", "p25b.jpg", "p25c.jpg"], "desc": "A comfortable stay in Reykjavik, Iceland, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}, {"id": "P26", "name": "Rio Hillside Casa", "city": "Rio de Janeiro", "country": "Brazil", "price": 110, "beds": 2, "baths": 1, "guests": 4, "scene": "gold", "house": "villa", "tags": ["beach", "views"], "photos": ["p26.jpg", "p26b.jpg", "p26c.jpg"], "desc": "A comfortable stay in Rio de Janeiro, Brazil, with everything you need for a relaxed trip. (Sample listing: the admin can edit it.)"}].forEach(function(n) { if (!have.includes(n.id)) list.push(n); });
+    DB.set("properties", list);
+    DB.set("v", 3);
+}
 let session = DB.get("session", null);
 
 function ratingOf(propId) {
@@ -288,6 +334,78 @@ window.addEventListener("scroll", updateNavbar);
 updateNavbar();
 
 
+
+// ======================= Where to? search with countries (like Airbnb) =======================
+function attachAutocomplete(input, onPick, options) {
+    options = options || {};
+    let wrap = document.createElement("div");
+    wrap.className = "ac-wrap";
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    input.setAttribute("autocomplete", "off");
+    let box = document.createElement("div");
+    box.className = "ac" + (options.up ? " up" : "");
+    box.hidden = true;
+    wrap.appendChild(box);
+    let items = [], index = -1;
+
+    function pick(item) { box.hidden = true; onPick(item); }
+    function option(item) {
+        items.push(item);
+        let icon = item.type === "place" ? '<i class="fa-solid fa-location-dot"></i>' : flagImg(item.code);
+        return '<button type="button" class="opt" data-i="' + (items.length - 1) + '"><span class="ico">' + icon + "</span><span><b>" + esc(item.value) + "</b><small>" + esc(item.sub) + "</small></span></button>";
+    }
+    function render() {
+        let q = input.value.trim().toLowerCase(), html = "";
+        items = [];
+        index = -1;
+        if (!q) {
+            html = "<h4>Search by region</h4><div class=\"regions\">" + regions.map(function(r) {
+                items.push({ type: "region", value: r.name });
+                return '<button type="button" class="region-btn" data-i="' + (items.length - 1) + '"><i class="fa-solid ' + r.icon + '"></i> ' + r.name + "</button>";
+            }).join("") + "</div><h4>Popular countries</h4>" + ["India", "France", "Japan", "Italy", "United States", "Greece"].map(function(n) {
+                let c = countries.find(function(x) { return x.name === n; });
+                return option({ type: "country", value: c.name, sub: c.region, code: c.code });
+            }).join("");
+        } else {
+            let found = [];
+            countries.forEach(function(c) {
+                if ((c.name + " " + c.alias.join(" ")).toLowerCase().includes(q) || c.code === q) found.push({ type: "country", value: c.name, sub: c.region, code: c.code });
+                c.places.forEach(function(pl) { if (pl.toLowerCase().includes(q)) found.push({ type: "place", value: pl, sub: c.name, code: c.code }); });
+            });
+            found = found.slice(0, 8);
+            html = found.length ? "<h4>Suggestions</h4>" + found.map(option).join("") : '<p class="sub" style="padding:10px 8px">No match yet. Press Enter to search anyway.</p>';
+        }
+        box.innerHTML = html;
+        box.hidden = false;
+        if (window.gsap) gsap.from(box.querySelectorAll(".opt, .region-btn"), { y: 12, autoAlpha: 0, stagger: 0.03, duration: 0.3, clearProps: "all" });
+    }
+    function mark(i) {
+        let all = box.querySelectorAll("[data-i]");
+        all.forEach(function(el) { el.classList.remove("on"); });
+        index = (i + all.length) % all.length;
+        all[index].classList.add("on");
+        all[index].scrollIntoView({ block: "nearest" });
+    }
+    box.addEventListener("mousedown", function(e) {
+        let b = e.target.closest("[data-i]");
+        if (b) { e.preventDefault(); pick(items[b.dataset.i]); }
+    });
+    input.addEventListener("focus", render);
+    input.addEventListener("input", render);
+    input.addEventListener("blur", function() { setTimeout(function() { box.hidden = true; }, 150); });
+    input.addEventListener("keydown", function(e) {
+        if (box.hidden && e.key === "ArrowDown") render();
+        if (e.key === "ArrowDown") { e.preventDefault(); mark(index + 1); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); mark(index - 1); }
+        else if (e.key === "Escape") box.hidden = true;
+        else if (e.key === "Enter") {
+            if (index >= 0) { e.preventDefault(); pick(items[Number(box.querySelectorAll("[data-i]")[index].dataset.i)]); }
+            else { box.hidden = true; if (options.onEnter) options.onEnter(); }
+        }
+    });
+}
+
 // ======================= Home and Explore: property cards =======================
 function buildCards(boxId, list) {
     let box = document.getElementById(boxId);
@@ -329,6 +447,7 @@ let sortBox = document.getElementById("sortBy");
 
 function showExplore() {
     let text = searchBox.value.toLowerCase();
+    let region = document.getElementById("fRegion").value;
     let maxPrice = Number(document.getElementById("fPrice").value);
     let minBeds = Number(document.getElementById("fBeds").value);
     let guests = Number(document.getElementById("fGuests").value) || 1;
@@ -336,7 +455,9 @@ function showExplore() {
     document.getElementById("fPriceOut").textContent = maxPrice >= 500 ? "Any price" : "up to " + money(maxPrice);
     let taken = DB.get("bookings", []).filter(function(b) { return b.status !== "cancelled"; });
     let list = DB.get("properties", []).filter(function(p) {
-        if (!(p.name + " " + p.city + " " + p.country).toLowerCase().includes(text)) return false;
+        if (!(p.name + " " + p.city + " " + p.country + " " + aliasesOf(p.country)).toLowerCase().includes(text)) return false;
+        if (region && regionOf(p.country) !== region) return false;
+        if (activeCat && !(p.tags || []).includes(activeCat)) return false;
         if (maxPrice < 500 && p.price > maxPrice) return false;
         if (p.beds < minBeds || p.guests < guests) return false;
         if (from && to && taken.some(function(b) { return b.propId === p.id && b.checkIn < to && b.checkOut > from; })) return false;
@@ -345,13 +466,38 @@ function showExplore() {
     if (sortBox.value === "low") list.sort(function(a, b) { return a.price - b.price; });
     if (sortBox.value === "high") list.sort(function(a, b) { return b.price - a.price; });
     if (sortBox.value === "rating") list.sort(function(a, b) { return (ratingOf(b.id) ? ratingOf(b.id).avg : 0) - (ratingOf(a.id) ? ratingOf(a.id).avg : 0); });
-    document.getElementById("resultCount").textContent = list.length + (list.length === 1 ? " stay found" : " stays found");
+    document.getElementById("resultCount").textContent = list.length + (list.length === 1 ? " stay found" : " stays found") + (list.length === 0 ? ". Try another place, region or category." : "");
     buildCards("exploreGrid", list);
     if (window.gsap) gsap.from("#exploreGrid .card", { y: 40, autoAlpha: 0, stagger: 0.06, duration: 0.5, clearProps: "all" });
 }
+let activeCat = "";
+function moveIndicator(row, btn) {
+    let ind = row.querySelector(".tab-ind");
+    if (!ind || !btn) return;
+    if (window.gsap) gsap.to(ind, { x: btn.offsetLeft, width: btn.offsetWidth, duration: 0.45, ease: "power3.out" });
+    else { ind.style.left = btn.offsetLeft + "px"; ind.style.width = btn.offsetWidth + "px"; }
+}
 if (searchBox) {
     searchBox.value = new URLSearchParams(location.search).get("q") || "";
-    ["searchLocation", "sortBy", "fIn", "fOut", "fGuests", "fBeds", "fPrice"].forEach(function(id) {
+    let regionBox = document.getElementById("fRegion");
+    regionBox.innerHTML = '<option value="">All regions</option>' + regions.map(function(r) { return "<option>" + r.name + "</option>"; }).join("");
+    regionBox.value = new URLSearchParams(location.search).get("region") || "";
+    let catRow = document.getElementById("cats");
+    catRow.addEventListener("click", function(e) {
+        let b = e.target.closest("button");
+        if (!b) return;
+        activeCat = b.dataset.cat;
+        catRow.querySelectorAll("button").forEach(function(x) { x.classList.toggle("on", x === b); });
+        moveIndicator(catRow, b);
+        showExplore();
+    });
+    window.addEventListener("load", function() { moveIndicator(catRow, catRow.querySelector(".on")); });
+    attachAutocomplete(searchBox, function(item) {
+        if (item.type === "region") { regionBox.value = item.value; searchBox.value = ""; }
+        else searchBox.value = item.value;
+        showExplore();
+    });
+    ["searchLocation", "sortBy", "fIn", "fOut", "fGuests", "fBeds", "fPrice", "fRegion"].forEach(function(id) {
         document.getElementById(id).addEventListener("input", showExplore);
     });
     document.getElementById("fReset").addEventListener("click", function() {
@@ -360,6 +506,10 @@ if (searchBox) {
         document.getElementById("fBeds").value = 0;
         document.getElementById("fPrice").value = 500;
         sortBox.value = "";
+        regionBox.value = "";
+        activeCat = "";
+        catRow.querySelectorAll("button").forEach(function(x) { x.classList.toggle("on", x.dataset.cat === ""); });
+        moveIndicator(catRow, catRow.querySelector(".on"));
         showExplore();
     });
     showExplore();
@@ -387,6 +537,27 @@ if (heroExplore) {
     heroExplore.addEventListener("click", function() {
         let place = document.getElementById("heroLocation").value.trim();
         location.href = "explore.html" + (place ? "?q=" + encodeURIComponent(place) : "");
+    });
+    attachAutocomplete(document.getElementById("heroLocation"), function(item) {
+        location.href = "explore.html?" + (item.type === "region" ? "region=" : "q=") + encodeURIComponent(item.value);
+    }, { up: true, onEnter: function() { heroExplore.click(); } });
+}
+
+// Home page: a row of countries that scrolls sideways
+let hTrack = document.getElementById("hTrack");
+if (hTrack) {
+    let counts = {}, first = {};
+    DB.get("properties", []).forEach(function(p) { counts[p.country] = (counts[p.country] || 0) + 1; first[p.country] = first[p.country] || p; });
+    Object.keys(counts).sort(function(a, b) { return counts[b] - counts[a]; }).slice(0, 12).forEach(function(name, i) {
+        let c = countries.find(function(x) { return x.name === name; }), p = first[name];
+        let a = document.createElement("a");
+        a.className = "hcard";
+        a.href = "explore.html?q=" + encodeURIComponent(name);
+        a.innerHTML = '<div class="scene-box"></div><div class="hinfo">' + (c ? flagImg(c.code) : "") + "<h3>" + esc(name) + "</h3><p>" + counts[name] + (counts[name] === 1 ? " stay" : " stays") + "</p></div>";
+        let sb = a.querySelector(".scene-box");
+        sb.innerHTML = makeScene(p.scene, p.house, i * 13 + 5, 420);
+        loadPhotos((p.photos || []).slice(0, 1), function(urls) { startSlideshow(sb, urls); });
+        hTrack.appendChild(a);
     });
 }
 
@@ -626,20 +797,29 @@ if (favBox && session) {
 // ======================= Destinations and Contact pages =======================
 let destGrid = document.getElementById("destGrid");
 if (destGrid) {
-    let groups = {};
-    DB.get("properties", []).forEach(function(p) { (groups[p.city] = groups[p.city] || []).push(p); });
-    destGrid.innerHTML = Object.keys(groups).length ? "" : '<p class="empty">No destinations yet.</p>';
-    Object.keys(groups).forEach(function(city, i) {
-        let p = groups[city][0], n = groups[city].length;
-        let a = document.createElement("a");
-        a.className = "card dest";
-        a.href = "explore.html?q=" + encodeURIComponent(city);
-        a.innerHTML = '<div class="thumb"><div class="scene-box" style="z-index:0"></div></div><div class="card-info"><h3>' + esc(city) + '</h3><p class="loc">' + esc(p.country) + '</p><div class="card-stats"><span>' + n + (n === 1 ? " stay" : " stays") + "</span><b>Explore</b></div></div>";
-        let sb = a.querySelector(".scene-box");
-        sb.innerHTML = makeScene(p.scene, p.house, i * 11 + 4, 420);
-        loadPhotos((p.photos || []).slice(0, 1), function(urls) { startSlideshow(sb, urls); });
-        destGrid.appendChild(a);
+    let counts = {};
+    DB.get("properties", []).forEach(function(p) { counts[p.country] = (counts[p.country] || 0) + 1; });
+    destGrid.innerHTML = countries.slice().sort(function(a, b) { return (counts[b.name] || 0) - (counts[a.name] || 0) || a.name.localeCompare(b.name); }).map(function(c) {
+        let n = counts[c.name] || 0;
+        return '<a class="ctile" data-region="' + c.region + '" href="explore.html?q=' + encodeURIComponent(c.name) + '">' + flagImg(c.code) + "<div><h3>" + c.name + "</h3><p>" + c.region + "</p><small>" + c.places.slice(0, 3).join(" &middot; ") + '</small></div><span class="count' + (n ? "" : " soon") + '">' + (n ? n + (n === 1 ? " stay" : " stays") : "Coming soon") + "</span></a>";
+    }).join("");
+    let tabs = document.getElementById("regionTabs");
+    tabs.insertAdjacentHTML("beforeend", ["All"].concat(regions.map(function(r) { return r.name; })).map(function(n, i) { return '<button type="button" data-region="' + (n === "All" ? "" : n) + '"' + (i === 0 ? ' class="on"' : "") + ">" + n + "</button>"; }).join(""));
+    window.addEventListener("load", function() { moveIndicator(tabs, tabs.querySelector(".on")); });
+    tabs.addEventListener("click", function(e) {
+        let b = e.target.closest("button");
+        if (!b) return;
+        tabs.querySelectorAll("button").forEach(function(x) { x.classList.toggle("on", x === b); });
+        moveIndicator(tabs, b);
+        let tiles = destGrid.querySelectorAll(".ctile");
+        let state = window.Flip && window.gsap ? (gsap.registerPlugin(Flip), Flip.getState(tiles)) : null;
+        tiles.forEach(function(t) { t.classList.toggle("hide", b.dataset.region !== "" && t.dataset.region !== b.dataset.region); });
+        if (state) Flip.from(state, { duration: 0.7, ease: "power2.inOut", absolute: true, stagger: 0.015,
+            onEnter: function(els) { return gsap.fromTo(els, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5 }); },
+            onLeave: function(els) { return gsap.to(els, { opacity: 0, scale: 0.6, duration: 0.4 }); } });
+        document.getElementById("destCount").textContent = destGrid.querySelectorAll(".ctile:not(.hide)").length + " countries";
     });
+    document.getElementById("destCount").textContent = countries.length + " countries";
 }
 let contactForm = document.getElementById("contactForm");
 if (contactForm) {
@@ -822,11 +1002,12 @@ let renderers = { messages: renderMessages, overview: renderOverview, bookings: 
     document.getElementById("listingForm").addEventListener("submit", function(event) {
         event.preventDefault();
         let f = event.target.elements, props = DB.get("properties", []);
-        props.push({ id: uid("P"), name: f.name.value.trim(), city: f.city.value.trim(), country: f.country.value.trim(), price: Number(f.price.value), beds: Number(f.beds.value), baths: Number(f.baths.value), guests: Number(f.guests.value), photos: f.photos.value.split(",").map(function(s) { return s.trim(); }).filter(Boolean), scene: f.scene.value, house: f.house.value, desc: f.desc.value.trim() });
+        props.push({ id: uid("P"), name: f.name.value.trim(), city: f.city.value.trim(), country: f.country.value.trim(), price: Number(f.price.value), beds: Number(f.beds.value), baths: Number(f.baths.value), guests: Number(f.guests.value), tags: f.tags.value.toLowerCase().split(",").map(function(s) { return s.trim(); }).filter(Boolean), photos: f.photos.value.split(",").map(function(s) { return s.trim(); }).filter(Boolean), scene: f.scene.value, house: f.house.value, desc: f.desc.value.trim() });
         DB.set("properties", props);
         event.target.reset();
         renderListings();
     });
+    document.getElementById("countryNames").innerHTML = countries.map(function(c) { return "<option>" + c.name + "</option>"; }).join("");
     openTab("overview");
 }
 
@@ -931,10 +1112,64 @@ if (window.gsap && window.ScrollTrigger) {
     }
     if (has(".admin")) { gsap.from(".side a", { x: -30, autoAlpha: 0, stagger: 0.06, duration: 0.6 }); }
 
+    // Footer columns rise in, and buttons make a ripple when clicked
+    gsap.from("footer > div", { y: 40, autoAlpha: 0, stagger: 0.15, duration: 0.8, scrollTrigger: { trigger: "footer", start: "top 92%", once: true } });
+    document.addEventListener("click", function(e) {
+        let btn = e.target.closest(".btn");
+        if (!btn) return;
+        let r = btn.getBoundingClientRect(), dot = document.createElement("span");
+        dot.className = "ripple";
+        dot.style.left = e.clientX - r.left + "px";
+        dot.style.top = e.clientY - r.top + "px";
+        btn.appendChild(dot);
+        gsap.fromTo(dot, { scale: 0, opacity: 0.6 }, { scale: 8, opacity: 0, duration: 0.7, ease: "power2.out", onComplete: function() { dot.remove(); } });
+    });
+
+    // Home: the country row stays in place while you scroll and slides sideways
+    gsap.matchMedia().add("(min-width: 851px) and (prefers-reduced-motion: no-preference)", function() {
+        let track = document.getElementById("hTrack");
+        if (!track) return;
+        let distance = function() { return Math.max(0, track.scrollWidth - window.innerWidth * 0.88); };
+        gsap.to(track, { x: function() { return -distance(); }, ease: "none", scrollTrigger: { trigger: "#hscroll", start: "top top", end: function() { return "+=" + distance(); }, pin: true, scrub: 1, invalidateOnRefresh: true, refreshPriority: 1 } });
+        gsap.from(".hcard", { y: 80, autoAlpha: 0, stagger: 0.1, duration: 0.9, scrollTrigger: { trigger: "#hscroll", start: "top 75%", once: true } });
+    });
+    // Country tiles pop in from the middle of the grid
+    if (has(".ctile")) gsap.from(".ctile", { scale: 0.7, autoAlpha: 0, duration: 0.6, ease: "back.out(1.5)", stagger: { each: 0.025, from: "start" }, delay: 0.3, clearProps: "transform,opacity,visibility" });
+    if (has(".cats")) gsap.from(".cats button", { y: 20, autoAlpha: 0, stagger: 0.06, duration: 0.6, delay: 0.3 });
+
     // Slow loops that always run (still skipped for "reduce motion")
     gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", function() {
         if (has("#marqueeTrack")) gsap.to("#marqueeTrack", { xPercent: -50, duration: 40, ease: "none", repeat: -1 });
         gsap.to(".chip", { y: -10, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 0.5 });
+
+        // The last word of the headline changes by itself
+        let word = document.querySelector(".hero h1 .w:last-child span");
+        if (word) {
+            let list = ["extraordinary", "peaceful", "unforgettable", "magical"], k = 0;
+            let swap = function() {
+                gsap.to(word, { yPercent: -115, duration: 0.5, ease: "power2.in", onComplete: function() {
+                    k = (k + 1) % list.length;
+                    word.textContent = list[k];
+                    gsap.fromTo(word, { yPercent: 115 }, { yPercent: 0, duration: 0.7, ease: "power3.out" });
+                    gsap.delayedCall(3, swap);
+                } });
+            };
+            gsap.delayedCall(4.5, swap);
+        }
+        if (window.matchMedia("(hover: hover)").matches) {
+            // A soft light follows the mouse over the hero
+            let hero = document.querySelector(".hero");
+            if (hero) {
+                let spot = document.createElement("div");
+                spot.className = "spot";
+                hero.appendChild(spot);
+                hero.addEventListener("mousemove", function(e) {
+                    let r = hero.getBoundingClientRect();
+                    spot.style.setProperty("--x", e.clientX - r.left + "px");
+                    spot.style.setProperty("--y", e.clientY - r.top + "px");
+                });
+            }
+        }
     });
 
     // Moving pictures (skipped only for visitors who turned on "reduce motion")

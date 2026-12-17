@@ -38,12 +38,14 @@
                     <select id="sortBy" aria-label="Sort"><option value="">Sort: featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Best rated</option></select>
                 </div>
             </div>
+            <div class="cats" id="cats"><span class="tab-ind"></span><button type="button" data-cat="" class="on"><i class="fa-solid fa-border-all"></i>All</button><button type="button" data-cat="beach"><i class="fa-solid fa-umbrella-beach"></i>Beach</button><button type="button" data-cat="mountains"><i class="fa-solid fa-mountain"></i>Mountains</button><button type="button" data-cat="cabins"><i class="fa-solid fa-house-chimney"></i>Cabins</button><button type="button" data-cat="lakeside"><i class="fa-solid fa-water"></i>Lakeside</button><button type="button" data-cat="city"><i class="fa-solid fa-city"></i>City</button><button type="button" data-cat="countryside"><i class="fa-solid fa-wheat-awn"></i>Countryside</button><button type="button" data-cat="views"><i class="fa-solid fa-binoculars"></i>Amazing views</button></div>
             <div class="filters">
                 <label>Check-in<input type="date" id="fIn"></label>
                 <label>Check-out<input type="date" id="fOut"></label>
                 <label>Guests<input type="number" id="fGuests" min="1" value="1"></label>
                 <label>Bedrooms<select id="fBeds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
                 <label>Max price: <output id="fPriceOut">Any price</output><input type="range" id="fPrice" min="50" max="500" step="10" value="500"></label>
+                <label>Region<select id="fRegion"></select></label>
                 <button type="button" class="btn dark" id="fReset">Reset</button>
             </div>
             <p class="sub" id="resultCount"></p>
