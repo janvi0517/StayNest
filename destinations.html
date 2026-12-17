@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body class="plain">
@@ -33,11 +34,13 @@
         <header class="page-hero">
             <div class="scene-box" data-scene="gold" data-house="villa" data-seed="33" data-x="600"></div>
             <h1>Destinations</h1>
-            <p>Browse by place. Each card opens the stays available there.</p>
+            <p>Browse real countries by region. Open one to see its stays.</p>
         </header>
 
         <section>
-            <div class="grid" id="destGrid"></div>
+            <div class="region-tabs" id="regionTabs"><span class="tab-ind"></span></div>
+            <p class="sub" id="destCount"></p>
+            <div class="ctiles" id="destGrid"></div>
         </section>
     </main>
 
