@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayNest | Explore</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300..600&display=swap">
+    <meta name="theme-color" content="#0e2530">
+    <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("sn_theme"))||"light"}catch(e){}</script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body class="plain">
+    <header id="navbar">
+        <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> StayNest</a>
+        <nav><ul id="navLinks"><li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+        <div class="nav-right">
+            <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"></button>
+            <div class="nav-btns" id="navButtons">
+                <a href="auth.html#login">Log In</a>
+                <a href="auth.html#signup" class="fill">Sign Up</a>
+            </div>
+            <button class="icon-btn menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+    <!-- ================================== Header code ends here ================================== -->
+
+    <main>
+        <section class="page-top">
+            <div class="top-row">
+                <h1 class="title">Popular places to start</h1>
+                <div>
+                    <input type="search" id="searchLocation" placeholder="Search location" aria-label="Search location">
+                    <select id="sortBy" aria-label="Sort"><option value="">Sort: featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Best rated</option></select>
+                </div>
+            </div>
+            <div class="filters">
+                <label>Check-in<input type="date" id="fIn"></label>
+                <label>Check-out<input type="date" id="fOut"></label>
+                <label>Guests<input type="number" id="fGuests" min="1" value="1"></label>
+                <label>Bedrooms<select id="fBeds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+                <label>Max price: <output id="fPriceOut">Any price</output><input type="range" id="fPrice" min="50" max="500" step="10" value="500"></label>
+                <button type="button" class="btn dark" id="fReset">Reset</button>
+            </div>
+            <p class="sub" id="resultCount"></p>
+            <div class="grid" id="exploreGrid"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div><h3>StayNest</h3><p>Your trusted property booking platform. Find unique stays around the world.</p></div>
+        <div><h3>Explore</h3><ul><li><a href="explore.html">Properties</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="about.html">About us</a></li><li><a href="auth.html#login">Log In</a></li><li><a href="auth.html#signup">Sign Up</a></li></ul></div>
+        <div><h3>Support</h3><ul><li><a href="help.html">Help Center</a></li><li><a href="cancellation.html">Cancellation Policy</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        <p class="copy">&copy; 2026 StayNest. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>
