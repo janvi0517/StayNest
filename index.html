@@ -5,33 +5,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StayNest | Stay somewhere extraordinary</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300..600&display=swap">
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300..600&display=swap">
     <meta name="theme-color" content="#0e2530">
-    <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("sn_theme"))||"light"}catch(e){}</script>
+    <script>
+        try {
+            document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("sn_theme")) || "light";
+        } catch (e) {}
+    </script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
+
 <body>
     <header id="navbar">
         <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> StayNest</a>
-        <nav><ul id="navLinks"><li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+        <nav>
+            <ul id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
         <div class="nav-right">
             <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"></button>
             <div class="nav-btns" id="navButtons">
                 <a href="auth.html#login">Log In</a>
                 <a href="auth.html#signup" class="fill">Sign Up</a>
             </div>
-            <button class="icon-btn menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            <button class="icon-btn menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
         </div>
     </header>
-    <!-- ================================== Header code ends here ================================== -->
 
     <main>
-        <section class="hero" style="padding-top:120px">
-            <div class="scene-box" data-scene="dusk" data-house="cabin" data-seed="4" data-x="590" data-photos="hero1.jpg,hero2.jpg,hero3.jpg"></div>
+        <section class="hero" style="padding-top: 120px">
+            <div
+                class="scene-box"
+                data-scene="dusk"
+                data-house="cabin"
+                data-seed="4"
+                data-x="590"
+                data-photos="hero1.jpg,hero2.jpg,hero3.jpg"
+            ></div>
             <h1>Stay somewhere extraordinary</h1>
             <p>Hand-picked homes and experiences across the world.</p>
             <div class="chips">
@@ -44,21 +67,44 @@
                 <button class="btn" id="heroExplore">Explore</button>
             </div>
         </section>
-        <!-- ================================== Section 1 code ends here ================================== -->
+        <!-- ================================== Body -> Section1 code ends here ================================== -->
+
 
         <div class="features">
-            <div><i class="fa-solid fa-earth-americas"></i><p>Stays in<br>mountains, lakes and cities</p></div>
-            <div><i class="fa-solid fa-shield-halved"></i><p>Verified hosts<br>and secure accounts</p></div>
-            <div><i class="fa-solid fa-calendar-check"></i><p>Request a stay<br>in under a minute</p></div>
+            <div>
+                <i class="fa-solid fa-earth-americas"></i>
+                <p>Stays in<br>mountains, lakes and cities</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-shield-halved"></i>
+                <p>Verified hosts<br>and secure accounts</p>
+            </div>
+            <div>
+                <i class="fa-solid fa-calendar-check"></i>
+                <p>Request a stay<br>in under a minute</p>
+            </div>
         </div>
+        <!-- ================================== Body -> Section2 code ends here ================================== -->
+
 
         <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
 
         <div class="band">
-            <div><h2 data-stat="stays">0</h2><p>stays to book</p></div>
-            <div><h2 data-stat="countries">0</h2><p>countries</p></div>
-            <div><h2 data-stat="guests">0</h2><p>guests joined</p></div>
+            <div>
+                <h2 data-stat="stays">0</h2>
+                <p>stays to book</p>
+            </div>
+            <div>
+                <h2 data-stat="countries">0</h2>
+                <p>countries</p>
+            </div>
+            <div>
+                <h2 data-stat="guests">0</h2>
+                <p>guests joined</p>
+            </div>
         </div>
+        <!-- ================================== Body -> Section3 code ends here ================================== -->
+
 
         <div class="banner">
             <div class="scene-box" data-scene="night" data-house="glass" data-seed="9" data-x="620" data-photos="banner.jpg"></div>
@@ -68,24 +114,49 @@
             </div>
             <a href="explore.html?q=banff" class="btn">View stay</a>
         </div>
+        <!-- ================================== Body -> Section4 code ends here ================================== -->
+
 
         <section class="hscroll" id="hscroll">
             <h2 class="title">Explore by country</h2>
             <div class="hwrap"><div class="htrack" id="hTrack"></div></div>
         </section>
+        <!-- ================================== Body -> Section5 code ends here ================================== -->
+
 
         <section>
             <h2 class="title">Popular places to start</h2>
             <div class="grid" id="featuredGrid"></div>
         </section>
+        <!-- ================================== Body -> Section6 code ends here ================================== -->
+
     </main>
 
     <footer>
-        <div><h3>StayNest</h3><p>Your trusted property booking platform. Find unique stays around the world.</p></div>
-        <div><h3>Explore</h3><ul><li><a href="explore.html">Properties</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="about.html">About us</a></li><li><a href="auth.html#login">Log In</a></li><li><a href="auth.html#signup">Sign Up</a></li></ul></div>
-        <div><h3>Support</h3><ul><li><a href="help.html">Help Center</a></li><li><a href="cancellation.html">Cancellation Policy</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        <div>
+            <h3>StayNest</h3>
+            <p>Your trusted property booking platform. Find unique stays around the world.</p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="explore.html">Properties</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="auth.html#login">Log In</a></li>
+                <li><a href="auth.html#signup">Sign Up</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Support</h3>
+            <ul>
+                <li><a href="help.html">Help Center</a></li>
+                <li><a href="cancellation.html">Cancellation Policy</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
         <p class="copy">&copy; 2026 StayNest. All rights reserved.</p>
     </footer>
+    <!-- ================================== Footer code ends here ================================== -->
 </body>
-
 </html>
