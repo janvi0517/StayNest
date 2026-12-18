@@ -40,6 +40,26 @@ function uid(prefix) {
     return prefix + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 90 + 10);
 }
 
+// Wrap every word of a heading in two spans, so the words can slide up one by one (italic words stay italic)
+function splitWords(element) {
+    let html = "";
+    element.childNodes.forEach(function(node) {
+        if (node.nodeType === 3) {
+            node.textContent
+                .trim()
+                .split(/\s+/)
+                .forEach(function(word) {
+                    if (word !== "") {
+                        html += '<span class="w"><span>' + word + "</span></span> ";
+                    }
+                });
+        } else {
+            html += '<span class="w"><span>' + node.outerHTML + "</span></span> ";
+        }
+    });
+    element.innerHTML = html;
+}
+
 // First visit: create the admin account and the starter listings (the admin can edit or delete them)
 if (!DB.get("seeded", false)) {
     DB.set("users", [
@@ -1229,6 +1249,14 @@ function attachAutocomplete(input, onPick, options) {
         }
         box.innerHTML = html;
         box.hidden = false;
+
+        // Keep the list inside the screen: below the navbar when it opens upward, above the bottom edge when it opens downward
+        let rect = input.getBoundingClientRect();
+        if (options.up) {
+            box.style.maxHeight = Math.max(160, rect.top - 100) + "px";
+        } else {
+            box.style.maxHeight = Math.max(220, Math.min(420, window.innerHeight - rect.bottom - 20)) + "px";
+        }
         if (window.gsap) {
             gsap.from(box.querySelectorAll(".opt, .region-btn"), {
                 y: 12,
@@ -1807,7 +1835,7 @@ if (propBox) {
         document.title = "StayNest | " + p.name;
         document.getElementById("propName").textContent = p.name;
         document.getElementById("propPlace").textContent = p.city + ", " + p.country;
-        document.getElementById("propPrice").textContent = money(p.price) + " per night";
+        document.getElementById("propPrice").innerHTML = money(p.price) + " <small>per night</small>";
         document.getElementById("propBeds").textContent = p.beds + " Beds";
         document.getElementById("propBaths").textContent = p.baths + " Baths";
         document.getElementById("propGuests").textContent = p.guests + " Guests";
@@ -2785,13 +2813,7 @@ if (window.gsap && window.ScrollTrigger) {
 
     // Headline appears word by word
     document.querySelectorAll(".hero h1").forEach(function(h) {
-        h.innerHTML = h.textContent
-            .trim()
-            .split(" ")
-            .map(function(w) {
-                return '<span class="w"><span>' + w + "</span></span>";
-            })
-            .join(" ");
+        splitWords(h);
     });
     document.querySelectorAll("[data-count]").forEach(function(el) {
         let counter = { v: 0 },
@@ -2808,13 +2830,7 @@ if (window.gsap && window.ScrollTrigger) {
     });
 
     document.querySelectorAll(".title").forEach(function(h) {
-        h.innerHTML = h.textContent
-            .trim()
-            .split(" ")
-            .map(function(w) {
-                return '<span class="w"><span>' + w + "</span></span>";
-            })
-            .join(" ");
+        splitWords(h);
         gsap.from(h.querySelectorAll(".w span"), {
             yPercent: 115,
             stagger: 0.07,
@@ -3042,7 +3058,7 @@ if (window.gsap && window.ScrollTrigger) {
         gsap.to(".chip", { y: -10, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: 0.5 });
 
         // The last word of the headline changes by itself
-        let word = document.querySelector(".hero h1 .w:last-child span");
+        let word = document.querySelector(".hero h1 em");
         if (word) {
             let list = ["extraordinary", "peaceful", "unforgettable", "magical"],
                 k = 0;

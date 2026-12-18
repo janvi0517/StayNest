@@ -3,6 +3,7 @@
     --page2: #e3e9ec;
     --navy: #0e2530;
     --ink: #0e2530;
+    --accent: #2d5aa8;
     --deep: #12303d;
     --mist: #eef2f3;
     --lamp: #f4b04a;
@@ -25,7 +26,7 @@ html{
 }
 
 body{
-    font-family: "Figtree", sans-serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 16px;
     background: var(--mist);
     color: var(--ink);
@@ -36,7 +37,7 @@ h1,
 h2,
 h3,
 .logo{
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-weight: 500;
     letter-spacing: -0.015em;
     line-height: 1.15;
@@ -221,7 +222,7 @@ body.plain #navbar{
 }
 
 .hero h1{
-    font-size: clamp(38px, 5.4vw, 76px);
+    font-size: clamp(36px, 5vw, 70px);
     line-height: 1.06;
     max-width: 13ch;
     font-weight: 400;
@@ -284,7 +285,7 @@ body.plain #navbar{
 
 .features i{
     font-size: 32px;
-    color: var(--blue);
+    color: var(--accent);
 }
 
 .banner{
@@ -416,6 +417,8 @@ body.plain #navbar{
 }
 
 .top-row{
+    position: relative;
+    z-index: 30;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -424,7 +427,7 @@ body.plain #navbar{
     margin-bottom: 12px;
 }
 
-.top-row div{
+.top-row > div{
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
@@ -581,7 +584,7 @@ footer .copy{
 
 .link-btn{
     background: none;
-    color: var(--blue);
+    color: var(--accent);
     text-decoration: underline;
     padding: 6px 0;
     font-size: 14px;
@@ -729,7 +732,7 @@ footer .copy{
 .stats i{
     display: block;
     font-size: 20px;
-    color: var(--blue);
+    color: var(--accent);
 }
 
 .amen{
@@ -1092,6 +1095,7 @@ td button.warn{
     --line: #24404d;
     --muted: #9bb0ba;
     --page2: #071218;
+    --accent: #8db4ff;
     color-scheme: dark;
 }
 
@@ -1192,7 +1196,7 @@ td button.warn{
     left: 0;
     height: 3px;
     width: 100%;
-    background: var(--lamp);
+    background: linear-gradient(90deg, var(--lamp), var(--blue));
     transform-origin: left;
     transform: scaleX(0);
     z-index: 100;
@@ -1202,7 +1206,8 @@ td button.warn{
     display: inline-block;
     overflow: hidden;
     vertical-align: top;
-    padding-bottom: 0.1em;
+    padding: 0 0.1em 0.22em 0;
+    margin-bottom: -0.22em;
 }
 
 .w span{
@@ -1220,7 +1225,7 @@ td button.warn{
 
 .band h2{
     font-size: clamp(30px, 3.6vw, 44px);
-    color: var(--blue);
+    color: var(--accent);
 }
 
 .band p{
@@ -1475,7 +1480,7 @@ td button.warn{
         min-width: 100%;
     }
 
-    .top-row div{
+    .top-row > div{
         width: 100%;
     }
 
@@ -1525,7 +1530,7 @@ td button.warn{
     overflow: hidden;
     white-space: nowrap;
     padding: 56px 0 0;
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(20px, 2.4vw, 30px);
     color: var(--muted);
 }
@@ -1648,7 +1653,7 @@ td button.warn{
 
 .step i{
     font-size: 26px;
-    color: var(--blue);
+    color: var(--accent);
     margin-bottom: 10px;
     display: block;
 }
@@ -1687,7 +1692,7 @@ details.faq summary::after{
     content: "+";
     font-size: 22px;
     line-height: 1;
-    color: var(--blue);
+    color: var(--accent);
 }
 
 details.faq[open] summary::after{
@@ -1776,7 +1781,7 @@ details.faq p{
 
 .ac h4{
     font:
-        600 12px "Figtree",
+        600 12px "Plus Jakarta Sans",
         sans-serif;
     color: var(--muted);
     text-transform: uppercase;
@@ -1801,7 +1806,7 @@ details.faq p{
 }
 
 .region-btn i{
-    color: var(--blue);
+    color: var(--accent);
     margin-right: 6px;
 }
 
@@ -1828,7 +1833,7 @@ details.faq p{
     width: 42px;
     display: grid;
     place-items: center;
-    color: var(--blue);
+    color: var(--accent);
     font-size: 18px;
 }
 
@@ -2196,4 +2201,262 @@ details.faq p{
     padding: 8px 12px;
 }
 /* photo checklist css is over */
+/* ================================================================================================================================================================ */
+
+
+::selection{
+    background: var(--lamp);
+    color: #0e2530;
+}
+
+html{
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scrollbar-width: thin;
+    scrollbar-color: #9fb3bb transparent;
+}
+
+body{
+    font-feature-settings: "kern", "liga";
+}
+
+h1,
+h2,
+h3{
+    text-wrap: balance;
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum";
+}
+
+p{
+    text-wrap: pretty;
+}
+
+::placeholder{
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+::-webkit-scrollbar{
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background: #9fb3bb99;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background: var(--muted);
+    background-clip: content-box;
+}
+
+a{
+    text-underline-offset: 4px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline: none;
+    border-color: var(--lamp);
+    box-shadow: 0 0 0 4px #f4b04a33;
+}
+
+/* italic accent words in headings and the logo */
+h1 em,
+h2 em,
+h3 em{
+    display: inline-block;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+}
+
+.hero h1 em{
+    color: var(--lamp);
+}
+
+.logo em{
+    font-style: italic;
+    font-weight: 400;
+    color: var(--lamp);
+}
+
+/* small label above a heading */
+.eyebrow{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font: 600 12px/1 "Plus Jakarta Sans", sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.eyebrow::before{
+    content: "";
+    width: 30px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--lamp);
+}
+
+.hero .eyebrow{
+    color: #ffffffcc;
+    order: -1;
+}
+
+/* buttons */
+.btn{
+    letter-spacing: 0.02em;
+    box-shadow: 0 8px 20px #f4b04a40;
+}
+
+.btn.dark{
+    box-shadow: 0 8px 20px #0e253040;
+}
+
+.btn.ghost{
+    box-shadow: none;
+}
+
+/* navbar links */
+#navLinks a{
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.nav-btns a,
+.nav-btns button{
+    font-weight: 500;
+    transition: background 0.3s, color 0.3s;
+}
+
+.nav-btns a:not(.fill):hover,
+.nav-btns button:hover{
+    background: #ffffff1f;
+}
+
+/* property cards */
+.card{
+    border: 1px solid transparent;
+    transition: box-shadow 0.35s, border-color 0.35s;
+}
+
+.card:hover{
+    border-color: var(--line);
+}
+
+.card-info h3{
+    transition: color 0.3s;
+}
+
+.card:hover .card-info h3{
+    color: var(--accent);
+}
+
+.tag{
+    background: #ffffffe6;
+    backdrop-filter: blur(8px);
+    font-variant-numeric: tabular-nums;
+}
+
+[data-theme=dark] .tag{
+    background: #132630e6;
+}
+
+.card-stats b::after{
+    content: "\2192";
+    display: inline-block;
+    margin-left: 6px;
+    transition: transform 0.3s;
+}
+
+.card:hover .card-stats b::after{
+    transform: translateX(4px);
+}
+
+.card-stats i{
+    color: var(--accent);
+    margin-right: 2px;
+}
+
+.loc i{
+    color: var(--lamp);
+}
+
+/* small lifts on cards and tiles */
+.step,
+.stat,
+.ctile,
+.panel{
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.step:hover,
+.stat:hover,
+.ctile:hover{
+    transform: translateY(-4px);
+}
+
+.step:hover{
+    box-shadow: 0 16px 34px #0e253026;
+}
+
+/* property page price */
+#propPrice small{
+    font: 500 15px "Plus Jakarta Sans", sans-serif;
+    color: var(--muted);
+}
+
+/* soft film grain over the home hero */
+.hero::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* footer */
+footer{
+    position: relative;
+}
+
+footer::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 6%;
+    right: 6%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--lamp), transparent);
+}
+
+footer a{
+    display: inline-block;
+    transition: color 0.3s, transform 0.3s;
+}
+
+footer a:hover{
+    color: var(--lamp);
+    transform: translateX(5px);
+}
+
+footer h3 em{
+    color: var(--lamp);
+}
+
+footer .copy{
+    letter-spacing: 0.03em;
+}
+/* polish css is over */
 /* ================================================================================================================================================================ */

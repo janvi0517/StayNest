@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StayNest | Stay somewhere extraordinary</title>
-    <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300..600&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     <meta name="theme-color" content="#0e2530">
     <script>
+        // Apply the saved theme before the page shows, so there is no white flash
         try {
             document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("sn_theme")) || "light";
         } catch (e) {}
@@ -23,7 +23,7 @@
 
 <body>
     <header id="navbar">
-        <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> StayNest</a>
+        <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> <span>Stay<em>Nest</em></span></a>
         <nav>
             <ul id="navLinks">
                 <li><a href="index.html">Home</a></li>
@@ -46,16 +46,11 @@
     </header>
 
     <main>
-        <section class="hero" style="padding-top: 120px">
-            <div
-                class="scene-box"
-                data-scene="dusk"
-                data-house="cabin"
-                data-seed="4"
-                data-x="590"
-                data-photos="hero1.jpg,hero2.jpg,hero3.jpg"
-            ></div>
-            <h1>Stay somewhere extraordinary</h1>
+        <section class="hero">
+            <div class="scene-box" data-scene="dusk" data-house="cabin" data-seed="4" data-x="590"
+                data-photos="hero1.jpg,hero2.jpg,hero3.jpg"></div>
+            <p class="eyebrow">Find your next escape</p>
+            <h1>Stay somewhere <em>extraordinary</em></h1>
             <p>Hand-picked homes and experiences across the world.</p>
             <div class="chips">
                 <div class="chip"><b data-chip="stays">0</b> stays to book</div>
@@ -118,14 +113,16 @@
 
 
         <section class="hscroll" id="hscroll">
-            <h2 class="title">Explore by country</h2>
+            <p class="eyebrow">Around the world</p>
+            <h2 class="title">Explore by <em>country</em></h2>
             <div class="hwrap"><div class="htrack" id="hTrack"></div></div>
         </section>
         <!-- ================================== Body -> Section5 code ends here ================================== -->
 
 
         <section>
-            <h2 class="title">Popular places to start</h2>
+            <p class="eyebrow">Handpicked for you</p>
+            <h2 class="title">Popular places to <em>start</em></h2>
             <div class="grid" id="featuredGrid"></div>
         </section>
         <!-- ================================== Body -> Section6 code ends here ================================== -->
@@ -134,7 +131,7 @@
 
     <footer>
         <div>
-            <h3>StayNest</h3>
+            <h3>Stay<em>Nest</em></h3>
             <p>Your trusted property booking platform. Find unique stays around the world.</p>
         </div>
         <div>
