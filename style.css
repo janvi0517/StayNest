@@ -1994,7 +1994,7 @@ details.faq p{
 }
 
 .hscroll{
-    padding: 3.75rem 0 3.75rem var(--side);
+    padding: 3.75rem 0;
     overflow: hidden;
     min-height: 100vh;
     display: flex;
@@ -2002,11 +2002,14 @@ details.faq p{
     justify-content: center;
 }
 
-.hscroll .title{
+.hscroll .title,
+.hscroll .eyebrow{
+    margin-left: var(--side);
     margin-right: var(--side);
 }
 
 .hwrap{
+    scroll-padding-left: var(--side);
     overflow-x: auto;
     padding-bottom: 0.75rem;
     scroll-snap-type: x mandatory;
@@ -2017,7 +2020,7 @@ details.faq p{
     display: flex;
     gap: 1.375rem;
     width: max-content;
-    padding-right: var(--side);
+    padding: 0 var(--side);
 }
 
 .hcard{
@@ -2089,7 +2092,7 @@ details.faq p{
 
     .hscroll{
         min-height: 0;
-        padding: 3.75rem 0 2.5rem 5%;
+        padding: 3.75rem 0 2.5rem;
     }
 
     .ctiles{
@@ -2234,8 +2237,7 @@ details.faq p{
 html{
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    scrollbar-width: thin;
-    scrollbar-color: #9fb3bb transparent;
+    scrollbar-width: none;
 }
 
 body{
@@ -2260,20 +2262,7 @@ p{
 }
 
 ::-webkit-scrollbar{
-    width: 0.625rem;
-    height: 0.625rem;
-}
-
-::-webkit-scrollbar-thumb{
-    background: #9fb3bb99;
-    border-radius: 0.625rem;
-    border: 2px solid transparent;
-    background-clip: content-box;
-}
-
-::-webkit-scrollbar-thumb:hover{
-    background: var(--muted);
-    background-clip: content-box;
+    display: none;
 }
 
 a{
@@ -2473,24 +2462,6 @@ footer .copy{
 /* polish css is over */
 /* ================================================================================================================================================================ */
 
-
-/* curved footer with a thin gold line that fades at both ends */
-footer{
-    margin-top: 2.5rem;
-    padding-top: 5.625rem;
-    border-radius: 50% 50% 0 0 / 4.375rem 4.375rem 0 0;
-}
-
-footer::before{
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    border-top: 1px solid var(--lamp);
-    pointer-events: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
-}
 
 /* curved bottom edges on the big picture headers */
 .hero,
@@ -2711,4 +2682,338 @@ body.plain #navbar::after{
     opacity: 1;
 }
 /* hair line css is over */
+/* ================================================================================================================================================================ */
+
+
+/* footer: straight, full width, with a thin gold line that fades at both ends */
+footer{
+    position: relative;
+    margin-top: 0;
+    background: radial-gradient(60rem 18rem at 12% 0%, #1d4258cc 0%, transparent 62%), radial-gradient(36rem 14rem at 100% 100%, #f4b04a1c, transparent 62%), var(--navy);
+}
+
+footer::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    border: 0;
+    background: linear-gradient(90deg, transparent 0%, var(--lamp) 25%, var(--lamp) 75%, transparent 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+/* the country row: room for the card shadows, so nothing is cut off with a hard edge */
+.hwrap{
+    margin: -1.5rem 0 -2.5rem;
+    padding: 1.5rem 0 3.5rem;
+}
+
+.hcard{
+    box-shadow: 0 1rem 2.25rem #00000059;
+    outline: 1px solid #ffffff1a;
+    outline-offset: -1px;
+}
+/* straight footer css is over */
+/* ================================================================================================================================================================ */
+
+
+/* a richer look: warm and cool light in the background, gold details, deeper colour */
+body{
+    background: radial-gradient(60rem 34rem at 100% -4%, #f4b04a24, transparent 60%), radial-gradient(50rem 32rem at -6% 22%, #2d5aa81c, transparent 60%), radial-gradient(44rem 30rem at 55% 104%, #8a5fd014, transparent 60%), var(--mist);
+}
+
+[data-theme=dark] body{
+    background: radial-gradient(60rem 34rem at 100% -4%, #f4b04a1a, transparent 60%), radial-gradient(50rem 32rem at -6% 22%, #2d5aa833, transparent 60%), radial-gradient(44rem 30rem at 55% 104%, #8a5fd01f, transparent 60%), var(--mist);
+}
+
+#navbar.solid,
+body.plain #navbar{
+    background: linear-gradient(180deg, #0a1b25f5, #12303deb);
+}
+
+.btn,
+.nav-btns a.fill{
+    background: linear-gradient(135deg, #ffd185 0%, #f4b04a 52%, #e8962a 100%);
+}
+
+.btn.dark{
+    background: linear-gradient(135deg, #1a4256, #0e2530);
+}
+
+.btn.ghost{
+    background: #ffffff26;
+}
+
+.tag.cost{
+    background: linear-gradient(135deg, #ffe3ae, #f4b04a);
+    color: #0e2530;
+    font-weight: 700;
+}
+
+.card:hover{
+    box-shadow: 0 2.125rem 4.375rem #0e253059, 0 0 0 1px #f4b04a66;
+}
+
+.card,
+.panel,
+.stat,
+.chart,
+.step,
+.ctile,
+.recent,
+.filters{
+    border: 1px solid var(--line);
+}
+
+.features i{
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    color: var(--accent);
+    background: linear-gradient(135deg, #f4b04a2e, #2d5aa826);
+}
+
+.marquee,
+.marquee + .band{
+    background: radial-gradient(40rem 14rem at 20% 0%, #1d4258cc, transparent 65%), var(--navy);
+}
+
+.marquee + .band{
+    background: var(--navy);
+}
+
+.marquee span{
+    background: linear-gradient(90deg, #cfdde3, #f4d9a3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.side{
+    background: linear-gradient(180deg, #12303d, #0a1b25);
+}
+
+.scene-box{
+    filter: saturate(1.2) contrast(1.08);
+}
+
+.banner{
+    outline: 1px solid #ffffff1f;
+    outline-offset: -1px;
+}
+/* richer look css is over */
+/* ================================================================================================================================================================ */
+
+
+/* light rays that slowly sway behind the headline */
+.rays{
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.8;
+    filter: blur(6px);
+    background: conic-gradient(from 205deg at 74% 34%, transparent 0deg, #ffe3ae38 6deg, transparent 13deg, transparent 22deg, #ffe3ae26 28deg, transparent 37deg, #ffe3ae30 45deg, transparent 56deg);
+    animation: sway 14s ease-in-out infinite alternate;
+}
+
+@keyframes sway{
+    from{
+        transform: rotate(-4deg);
+    }
+
+    to{
+        transform: rotate(5deg);
+    }
+}
+
+/* cards: a thin gold-and-blue edge and a shine that sweeps over the picture on hover */
+.card{
+    position: relative;
+}
+
+.card::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(145deg, #f4b04acc, transparent 38%, transparent 62%, #2d5aa899);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+}
+
+.card:hover::before{
+    opacity: 1;
+}
+
+.thumb::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    z-index: 1;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, #ffffff4d, transparent);
+    transform: skewX(-20deg);
+    transition: left 0.9s ease;
+    pointer-events: none;
+}
+
+.card:hover .thumb::before{
+    left: 130%;
+}
+
+[data-theme=dark] .card,
+[data-theme=dark] .panel,
+[data-theme=dark] .step,
+[data-theme=dark] .ctile,
+[data-theme=dark] .stat,
+[data-theme=dark] .chart,
+[data-theme=dark] .recent,
+[data-theme=dark] .filters{
+    background: linear-gradient(180deg, #17333f, #112630);
+}
+
+/* buttons: a light streak runs across when you hover */
+.btn::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, #ffffff66 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+
+.btn:hover::before{
+    transform: translateX(120%);
+}
+
+/* the strip under the hero */
+.features{
+    box-shadow: 0 1.5rem 3rem #0e253026, inset 0 1px 0 #ffffffcc;
+}
+
+.features::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--lamp), transparent);
+}
+
+/* dark bands with a fine dotted pattern */
+.marquee{
+    background: radial-gradient(#ffffff14 1px, transparent 1.2px) 0 0 / 1.625rem 1.625rem, radial-gradient(40rem 14rem at 20% 0%, #1d4258cc, transparent 65%), var(--navy);
+}
+
+.marquee + .band{
+    background: radial-gradient(#ffffff14 1px, transparent 1.2px) 0 0 / 1.625rem 1.625rem, var(--navy);
+}
+
+.banner h2 em{
+    color: var(--lamp);
+}
+
+/* numbers in the dashboard use a gold and blue gradient */
+.stat h2{
+    background: linear-gradient(135deg, var(--accent), var(--lamp));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* country tiles */
+.ctile .flag{
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line), 0 0.5rem 1rem #0e253033;
+}
+
+.ctile:hover{
+    background: linear-gradient(135deg, var(--card), #f4b04a1f);
+}
+
+/* footer: dots, a big faint watermark and soft light */
+footer{
+    overflow: hidden;
+    padding-bottom: 8rem;
+    background: radial-gradient(#ffffff0f 1px, transparent 1.2px) 0 0 / 1.625rem 1.625rem, radial-gradient(60rem 18rem at 12% 0%, #1d4258cc 0%, transparent 62%), radial-gradient(36rem 14rem at 100% 100%, #f4b04a24, transparent 62%), var(--navy);
+}
+
+footer > *{
+    position: relative;
+    z-index: 1;
+}
+
+footer::after{
+    content: "StayNest";
+    position: absolute;
+    left: 50%;
+    bottom: -0.1em;
+    transform: translateX(-50%);
+    font: italic 400 clamp(4rem, 9vw, 9rem) / 1 "Playfair Display", serif;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px #ffffff26;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* sign in page: soft colour behind the form and a card for the form */
+.auth-side{
+    background: radial-gradient(34rem 22rem at 100% 0%, #f4b04a26, transparent 60%), radial-gradient(30rem 22rem at 0% 100%, #2d5aa826, transparent 60%), var(--mist);
+}
+
+.auth-form{
+    padding: 2rem;
+    border-radius: 1.25rem;
+    border: 1px solid var(--line);
+    background: var(--card);
+    box-shadow: 0 2rem 4rem #0e25302e;
+}
+
+/* headers of the inner pages get a warm glow */
+.page-hero::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(40rem 14rem at 85% 100%, #f4b04a38, transparent 70%);
+}
+
+@media (max-width: 850px){
+
+    .auth-form{
+        padding: 1.5rem;
+    }
+
+    footer::after{
+        font-size: 4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .rays{
+        animation: none;
+    }
+}
+/* richer look two css is over */
 /* ================================================================================================================================================================ */

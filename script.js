@@ -1253,7 +1253,12 @@ function attachAutocomplete(input, onPick, options) {
         // Keep the list inside the screen: below the navbar when it opens upward, above the bottom edge when it opens downward
         let rect = input.getBoundingClientRect();
         if (options.up) {
-            box.style.maxHeight = Math.max(160, rect.top - 100) + "px";
+            // Open upward when there is room above the box, otherwise open downward
+            let above = rect.top - 100;
+            let below = window.innerHeight - rect.bottom - 20;
+            let openUp = above >= Math.min(260, below);
+            box.classList.toggle("up", openUp);
+            box.style.maxHeight = Math.max(160, openUp ? above : below) + "px";
         } else {
             box.style.maxHeight = Math.max(220, Math.min(420, window.innerHeight - rect.bottom - 20)) + "px";
         }
@@ -1383,7 +1388,22 @@ function buildCards(boxId, list) {
         box.appendChild(card);
     });
 }
-buildCards("featuredGrid", DB.get("properties", []).slice(0, 3));
+// Home page: show exactly two full rows of cards, so there is never an empty space at the end of a row
+function showFeatured() {
+    let grid = document.getElementById("featuredGrid");
+    if (!grid) {
+        return;
+    }
+    // Ask the browser how many columns the grid has right now
+    let columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    if (grid.dataset.columns === String(columns)) {
+        return;
+    }
+    grid.dataset.columns = columns;
+    buildCards("featuredGrid", DB.get("properties", []).slice(0, columns * 2));
+}
+showFeatured();
+window.addEventListener("resize", showFeatured);
 
 let searchBox = document.getElementById("searchLocation");
 let sortBox = document.getElementById("sortBy");
@@ -2866,6 +2886,8 @@ if (window.gsap && window.ScrollTrigger) {
         });
     }
     if (has(".hero")) {
+        // The camera slowly pushes in when the page opens
+        gsap.from(".hero .scene-box", { scale: 1.3, duration: 2.8, ease: "power3.out" });
         gsap.to(".hero .scene-box", {
             yPercent: 12,
             ease: "none",
@@ -3007,7 +3029,8 @@ if (window.gsap && window.ScrollTrigger) {
             return;
         }
         let distance = function() {
-            return Math.max(0, track.scrollWidth - window.innerWidth * 0.88);
+            // the last card stops with the same space on the right as the first card has on the left
+            return Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
         };
         gsap.to(track, {
             x: function() {
