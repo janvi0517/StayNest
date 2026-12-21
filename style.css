@@ -3126,3 +3126,176 @@ footer > *{
 }
 /* switch and glow css is over */
 /* ================================================================================================================================================================ */
+
+
+/* country page: half a page of famous places, with the flag and the name in the left corner */
+.country-hero{
+    position: relative;
+    height: clamp(26rem, 62vh, 44rem);
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+    background: var(--navy);
+}
+
+.mstage{
+    position: absolute;
+    inset: 0;
+}
+
+.mslide{
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.mslide .scene-box{
+    z-index: 0;
+    filter: none;
+}
+
+.mphoto{
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-size: cover;
+    background-position: center;
+}
+
+.mshade{
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(0deg, #060d1cf2 0%, #060d1c80 30%, transparent 62%), linear-gradient(180deg, #060d1ca6 0%, transparent 28%);
+}
+
+.mcaption{
+    position: absolute;
+    left: var(--side);
+    bottom: 2.25rem;
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    gap: 1.1rem;
+}
+
+.mflag .flag{
+    width: 4.5rem;
+    height: 3.1rem;
+    border-radius: 0.4rem;
+    box-shadow: 0 0 0 2px #ffffffe6, 0 0.75rem 1.5rem #0009;
+}
+
+.mcaption h1{
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.mplace{
+    margin-top: 0.55rem;
+    font-size: 0.95rem;
+    color: #ffffffd9;
+}
+
+.mplace b{
+    margin-right: 0.35rem;
+    font-weight: 600;
+    color: #ffe3ae;
+}
+
+.mplace span{
+    color: #ffffffb3;
+}
+
+.marrow{
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-top: -1.375rem;
+    border-radius: 50%;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: #fff;
+    background: #ffffff1f;
+    border: 1px solid #ffffff4d;
+    backdrop-filter: blur(8px);
+    transition: background 0.3s, transform 0.3s;
+}
+
+.marrow:hover{
+    background: #ffffff40;
+    transform: scale(1.08);
+}
+
+.marrow.prev{
+    left: 1.25rem;
+}
+
+.marrow.next{
+    right: 1.25rem;
+}
+
+.mcontrols{
+    position: absolute;
+    right: var(--side);
+    bottom: 2.4rem;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.mcount{
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    color: #ffffffb3;
+}
+
+.mdots{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mdots button{
+    width: 0.6rem;
+    height: 0.6rem;
+    padding: 0;
+    border-radius: 50%;
+    background: #ffffff80;
+    transition: width 0.3s, background 0.3s;
+}
+
+.mdots button.on{
+    width: 2rem;
+    border-radius: 0.4rem;
+    background: var(--lamp);
+}
+
+@media (max-width: 850px){
+
+    .country-hero{
+        height: 24rem;
+    }
+
+    .mcontrols{
+        left: var(--side);
+        right: auto;
+        bottom: 0.9rem;
+    }
+
+    .mcaption{
+        bottom: 3rem;
+    }
+
+    .marrow{
+        display: none;
+    }
+}
+/* country page css is over */
+/* ================================================================================================================================================================ */

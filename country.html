@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayNest | Country</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <meta name="theme-color" content="#0e2530">
+    <script>
+        // Apply the saved theme before the page shows, so there is no white flash
+        try {
+            document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("sn_theme")) || "light";
+        } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body class="plain">
+    <header id="navbar">
+        <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> <span>Stay<em>Nest</em></span></a>
+        <nav>
+            <ul id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-right">
+            <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"></button>
+            <div class="nav-btns" id="navButtons">
+                <a href="auth.html#login">Log In</a>
+                <a href="auth.html#signup" class="fill">Sign Up</a>
+            </div>
+            <button class="icon-btn menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <header class="country-hero" id="countryHero">
+            <div class="mstage" id="mStage"></div>
+            <div class="mshade"></div>
+            <button type="button" class="marrow prev" id="mPrev" aria-label="Previous place">&#8249;</button>
+            <button type="button" class="marrow next" id="mNext" aria-label="Next place">&#8250;</button>
+            <div class="mcaption">
+                <div class="mflag" id="cFlag"></div>
+                <div>
+                    <h1 id="cName">Country</h1>
+                    <p class="mplace"><b id="mPlace"></b> <span id="mCity"></span></p>
+                </div>
+            </div>
+            <div class="mcontrols">
+                <span class="mcount" id="mCount"></span>
+                <div class="mdots" id="mDots"></div>
+            </div>
+        </header>
+        <!-- ================================== Body -> Section1 code ends here ================================== -->
+
+        <section>
+            <p class="eyebrow">Where to stay</p>
+            <h2 class="title">Stays in <em id="cTitleName">this country</em></h2>
+            <p class="sub" id="cCount"></p>
+            <div class="grid" id="countryGrid"></div>
+        </section>
+        <!-- ================================== Body -> Section2 code ends here ================================== -->
+
+        <section id="nearby" hidden>
+            <p class="eyebrow">Close by</p>
+            <h2 class="title" id="nearTitle">Stays nearby</h2>
+            <div class="grid" id="nearGrid"></div>
+        </section>
+        <!-- ================================== Body -> Section3 code ends here ================================== -->
+
+    </main>
+
+    <footer>
+        <div>
+            <h3>Stay<em>Nest</em></h3>
+            <p>Your trusted property booking platform. Find unique stays around the world.</p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="explore.html">Properties</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="auth.html#login">Log In</a></li>
+                <li><a href="auth.html#signup">Sign Up</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Support</h3>
+            <ul>
+                <li><a href="help.html">Help Center</a></li>
+                <li><a href="cancellation.html">Cancellation Policy</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <p class="copy">&copy; 2026 StayNest. All rights reserved.</p>
+        <div class="watermark" aria-hidden="true">Stay<em>Nest</em></div>
+    </footer>
+    <!-- ================================== Footer code ends here ================================== -->
+</body>
+</html>

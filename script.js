@@ -608,6 +608,87 @@ if (DB.get("v", 1) < 3) {
     DB.set("properties", list);
     DB.set("v", 3);
 }
+// Famous places of every country: name | city | picture kind. The slideshow on each country page uses these.
+let placesText = {
+    fr: "Eiffel Tower|Paris|tower; Notre-Dame Cathedral|Paris|cathedral; Mont Blanc|Chamonix|alp; Arc de Triomphe|Paris|arch",
+    it: "Colosseum|Rome|colosseum; Leaning Tower of Pisa|Pisa|pisa; Grand Canal|Venice|canal; Florence Cathedral|Florence|cathedral",
+    es: "Sagrada Familia|Barcelona|cathedral; Alhambra|Granada|castle; Royal Palace|Madrid|castle",
+    pt: "Belem Tower|Lisbon|castle; Pena Palace|Sintra|castle; Dom Luis I Bridge|Porto|bridge",
+    gb: "Big Ben|London|clock; Tower Bridge|London|bridge; Stonehenge|Wiltshire|stones; Edinburgh Castle|Edinburgh|castle",
+    de: "Brandenburg Gate|Berlin|temple; Neuschwanstein Castle|Bavaria|castle; Cologne Cathedral|Cologne|cathedral",
+    ch: "Matterhorn|Zermatt|alp; Chapel Bridge|Lucerne|bridge; Jungfrau|Interlaken|alp",
+    gr: "Parthenon|Athens|temple; Santorini Domes|Santorini|dome; Meteora|Kalambaka|alp",
+    nl: "Kinderdijk Windmills|Kinderdijk|windmill; Amsterdam Canals|Amsterdam|canal",
+    at: "Schonbrunn Palace|Vienna|castle; Hohensalzburg Fortress|Salzburg|castle; Hallstatt|Hallstatt|alp",
+    no: "Geirangerfjord|Geiranger|alp; Lofoten Islands|Lofoten|alp; Pulpit Rock|Stavanger|alp",
+    se: "Gamla Stan|Stockholm|canal; Drottningholm Palace|Stockholm|castle; Abisko|Kiruna|alp",
+    dk: "Nyhavn|Copenhagen|canal; Little Mermaid|Copenhagen|statue; Tivoli Gardens|Copenhagen|castle",
+    is: "Gullfoss|Golden Circle|alp; Hallgrimskirkja|Reykjavik|cathedral; Blue Lagoon|Grindavik|alp",
+    ie: "Cliffs of Moher|Clare|alp; Blarney Castle|Cork|castle; Ring of Kerry|Kerry|alp",
+    hr: "Dubrovnik Walls|Dubrovnik|wall; Diocletian's Palace|Split|arch; Plitvice Lakes|Plitvice|alp",
+    cz: "Charles Bridge|Prague|bridge; Prague Castle|Prague|castle; Cesky Krumlov|Cesky Krumlov|castle",
+    tr: "Hagia Sophia|Istanbul|mosque; Cappadocia|Goreme|alp; Pamukkale|Denizli|alp",
+    fi: "Helsinki Cathedral|Helsinki|dome; Lapland|Rovaniemi|alp; Suomenlinna|Helsinki|wall",
+    be: "Grand Place|Brussels|castle; Bruges Canals|Bruges|canal; Belfry of Bruges|Bruges|clock",
+    pl: "Wawel Castle|Krakow|castle; Main Market Square|Krakow|clock; Malbork Castle|Malbork|castle",
+    in: "Taj Mahal|Agra|taj; Amber Fort|Jaipur|castle; Gateway of India|Mumbai|arch; Golden Temple|Amritsar|gdome",
+    jp: "Mount Fuji|Fujiyoshida|fuji; Fushimi Inari|Kyoto|torii; Himeji Castle|Himeji|castle; Senso-ji|Tokyo|pagoda",
+    th: "Grand Palace|Bangkok|pagoda; Wat Arun|Bangkok|pagoda; Phi Phi Islands|Krabi|palm",
+    id: "Borobudur|Magelang|pyramid; Tanah Lot|Bali|pagoda; Mount Bromo|Java|fuji",
+    vn: "Ha Long Bay|Quang Ninh|alp; Hoi An Old Town|Hoi An|canal; Temple of Literature|Hanoi|pagoda",
+    sg: "Marina Bay Sands|Singapore|skyline; Gardens by the Bay|Singapore|palm; Merlion|Singapore|statue",
+    my: "Petronas Towers|Kuala Lumpur|skyline; Batu Caves|Selangor|pagoda; Langkawi Sky Bridge|Langkawi|bridge",
+    kr: "Gyeongbokgung Palace|Seoul|pagoda; N Seoul Tower|Seoul|tower; Jeju Island|Jeju|fuji",
+    lk: "Sigiriya Rock|Dambulla|alp; Temple of the Tooth|Kandy|gdome; Nine Arch Bridge|Ella|bridge",
+    np: "Mount Everest|Khumbu|alp; Boudhanath Stupa|Kathmandu|gdome; Pashupatinath|Kathmandu|pagoda",
+    mv: "Overwater Villas|Maldives|palm; Old Friday Mosque|Male|mosque; Maafushi Beach|Maafushi|palm",
+    ph: "El Nido|Palawan|alp; Chocolate Hills|Bohol|alp; Intramuros|Manila|wall",
+    bt: "Tiger's Nest Monastery|Paro|pagoda; Punakha Dzong|Punakha|castle; Dochula Pass|Thimphu|alp",
+    cn: "Great Wall|Beijing|wall; Forbidden City|Beijing|pagoda; Oriental Pearl Tower|Shanghai|tower",
+    ae: "Burj Khalifa|Dubai|skyline; Sheikh Zayed Mosque|Abu Dhabi|mosque; Burj Al Arab|Dubai|opera",
+    jo: "Petra Treasury|Petra|arch; Wadi Rum|Wadi Rum|alp; Roman Theatre|Amman|colosseum",
+    om: "Grand Mosque|Muscat|mosque; Wahiba Sands|Bidiyah|alp; Nizwa Fort|Nizwa|castle",
+    qa: "Museum of Islamic Art|Doha|dome; Souq Waqif|Doha|mosque; Doha Skyline|Doha|skyline",
+    us: "Statue of Liberty|New York|statue; Golden Gate Bridge|San Francisco|bridge; Grand Canyon|Arizona|alp",
+    ca: "CN Tower|Toronto|tower; Banff National Park|Banff|alp; Niagara Falls|Ontario|alp; Chateau Frontenac|Quebec City|castle",
+    mx: "Chichen Itza|Yucatan|pyramid; Tulum Ruins|Tulum|pyramid; Angel of Independence|Mexico City|statue",
+    cr: "Arenal Volcano|La Fortuna|fuji; Manuel Antonio|Quepos|palm; Monteverde|Monteverde|alp",
+    cu: "El Capitolio|Havana|dome; Malecon|Havana|lighthouse; Vinales Valley|Vinales|alp",
+    jm: "Dunn's River Falls|Ocho Rios|alp; Seven Mile Beach|Negril|palm; Blue Mountains|Kingston|alp",
+    br: "Christ the Redeemer|Rio de Janeiro|christ; Sugarloaf Mountain|Rio de Janeiro|alp; Iguazu Falls|Foz do Iguacu|alp",
+    ar: "Perito Moreno Glacier|El Calafate|alp; Obelisco|Buenos Aires|tower; Iguazu Falls|Misiones|alp",
+    cl: "Easter Island Moai|Rapa Nui|moai; Torres del Paine|Patagonia|alp; Atacama Desert|San Pedro|alp",
+    pe: "Machu Picchu|Cusco|alp; Plaza de Armas|Cusco|cathedral; Rainbow Mountain|Cusco|alp",
+    co: "Cartagena Old City|Cartagena|wall; Guatape Rock|Antioquia|alp; Cocora Valley|Salento|palm",
+    za: "Table Mountain|Cape Town|alp; Cape of Good Hope|Cape Town|lighthouse; Kruger National Park|Kruger|palm",
+    ma: "Hassan II Mosque|Casablanca|mosque; Koutoubia Mosque|Marrakech|mosque; Chefchaouen|Chefchaouen|canal",
+    eg: "Pyramids of Giza|Giza|pyramid; Karnak Temple|Luxor|temple; Abu Simbel|Aswan|temple",
+    ke: "Maasai Mara|Narok|palm; Mount Kenya|Nyeri|alp; Fort Jesus|Mombasa|castle",
+    tz: "Mount Kilimanjaro|Moshi|fuji; Serengeti|Serengeti|palm; Stone Town|Zanzibar|dome",
+    mu: "Le Morne Brabant|Le Morne|alp; Chamarel Falls|Chamarel|alp; Grand Baie|Grand Baie|palm",
+    na: "Sossusvlei Dunes|Sossusvlei|alp; Etosha|Etosha|palm; Fish River Canyon|Ai-Ais|alp",
+    au: "Sydney Opera House|Sydney|opera; Uluru|Northern Territory|alp; Great Barrier Reef|Queensland|palm; Harbour Bridge|Sydney|bridge",
+    nz: "Milford Sound|Fiordland|alp; Sky Tower|Auckland|tower; Mount Cook|Canterbury|alp",
+    fj: "Mamanuca Islands|Nadi|palm; Sri Siva Subramaniya Temple|Nadi|pagoda; Coral Coast|Sigatoka|palm",
+};
+
+// Turn the text above into a list of places for one country
+function placesOf(country) {
+    let text = placesText[country.code];
+    let list = [];
+    if (text) {
+        text.split(";").forEach(function(item) {
+            let part = item.split("|");
+            list.push({ name: part[0].trim(), city: part[1].trim(), kind: part[2].trim() });
+        });
+    } else {
+        country.places.forEach(function(name) {
+            list.push({ name: name, city: country.name, kind: "alp" });
+        });
+    }
+    return list;
+}
+
 let session = DB.get("session", null);
 
 function ratingOf(propId) {
@@ -884,7 +965,286 @@ function pine(x, y, h, color) {
         '"/>'
     );
 }
+// Famous places drawn as simple pictures. Each one is a small drawing that stands on the ground line (y = 0).
+let stone = "#efe6d4";
+let shade = "#cdbfa6";
+let ink = "#2b2a3a";
+let goldColor = "#e9b94c";
+
+function drawDome(color) {
+    return (
+        '<rect x="-130" y="-46" width="60" height="46" fill="#fff"/><rect x="70" y="-56" width="64" height="56" fill="#f4f1ea"/>' +
+        '<rect x="-60" y="-70" width="120" height="70" fill="#f4f1ea"/>' +
+        '<path d="M-50 -70 Q-50 -128 0 -128 Q50 -128 50 -70 Z" fill="' + color + '"/>' +
+        '<rect x="-1.5" y="-150" width="3" height="22" fill="' + goldColor + '"/><rect x="-7" y="-144" width="14" height="3" fill="' + goldColor + '"/>' +
+        '<path d="M-12 0 V-34 Q0 -48 12 -34 V0 Z" fill="' + ink + '"/>' +
+        '<rect class="win" x="-110" y="-30" width="12" height="16" fill="' + color + '" opacity=".7"/><rect class="win" x="90" y="-36" width="12" height="18" fill="' + color + '" opacity=".7"/>'
+    );
+}
+
+function drawPalms() {
+    let s = '<ellipse cx="0" cy="0" rx="170" ry="14" fill="#e8d6a0"/>';
+    [[-80, -22, 150], [8, 26, 190], [86, -12, 130]].forEach(function(p) {
+        let x = p[0], lean = p[1], h = p[2];
+        s += '<path d="M' + x + " 0 Q" + (x + lean * 0.4) + " " + -h * 0.6 + " " + (x + lean) + " " + -h + '" stroke="#6b4a2e" stroke-width="7" fill="none" stroke-linecap="round"/>';
+        [[-52, 16], [-38, -14], [0, -26], [38, -14], [52, 16]].forEach(function(f) {
+            s += '<path d="M' + (x + lean) + " " + -h + " q" + f[0] * 0.5 + " " + (f[1] - 16) + " " + f[0] + " " + f[1] + '" stroke="#2f7d4f" stroke-width="6" fill="none" stroke-linecap="round"/>';
+        });
+    });
+    return s;
+}
+
+let monuments = {
+    taj: function(g) {
+        let s =
+            '<rect x="-150" y="-10" width="300" height="10" fill="' + shade + '"/>' +
+            '<rect x="-58" y="-78" width="116" height="68" fill="' + stone + '"/>' +
+            '<path d="M-16 -10 V-52 Q0 -72 16 -52 V-10 Z" fill="' + ink + '"/>' +
+            '<path class="win" d="M-9 -10 V-46 Q0 -60 9 -46 V-10 Z" fill="' + g + '" opacity=".6"/>' +
+            '<path d="M-40 -78 Q-40 -140 0 -140 Q40 -140 40 -78 Z" fill="' + stone + '"/>' +
+            '<rect x="-2.5" y="-172" width="5" height="34" fill="' + goldColor + '"/>' +
+            '<path d="M-58 -78 Q-58 -100 -46 -100 Q-34 -100 -34 -78 Z" fill="' + stone + '"/><path d="M34 -78 Q34 -100 46 -100 Q58 -100 58 -78 Z" fill="' + stone + '"/>';
+        [-112, 104].forEach(function(x) {
+            s += '<rect x="' + x + '" y="-112" width="8" height="102" fill="' + stone + '"/><rect x="' + (x - 2) + '" y="-118" width="12" height="8" fill="' + shade + '"/><path d="M' + (x - 1) + " -118 Q" + (x + 4) + " -136 " + (x + 9) + ' -118 Z" fill="' + stone + '"/>';
+        });
+        return s;
+    },
+    tower: function(g) {
+        return (
+            '<path d="M-62 0 L-20 -150 L-7 -150 L-12 -196 L0 -252 L12 -196 L7 -150 L20 -150 L62 0 L44 0 L0 -96 L-44 0 Z" fill="' + ink + '"/>' +
+            '<rect x="-26" y="-156" width="52" height="7" fill="' + ink + '"/><rect x="-18" y="-112" width="36" height="5" fill="' + ink + '"/>' +
+            '<circle class="win" cx="0" cy="-256" r="4" fill="' + g + '"/>'
+        );
+    },
+    colosseum: function(g) {
+        let s =
+            '<path d="M-150 0 V-70 Q0 -100 150 -70 V0 Z" fill="' + shade + '"/>' +
+            '<path d="M-150 -70 Q0 -100 150 -70 V-98 Q0 -128 -150 -98 Z" fill="' + stone + '"/>';
+        for (let i = -6; i <= 6; i++) {
+            s += '<path d="M' + (i * 22 - 6) + ' -8 v-22 a6 6 0 0 1 12 0 v22 z" fill="' + ink + '"/>';
+            s += '<path d="M' + (i * 22 - 6) + ' -42 v-18 a6 6 0 0 1 12 0 v18 z" fill="' + ink + '" opacity=".85"/>';
+            if (i % 2 === 0) {
+                s += '<rect class="win" x="' + (i * 22 - 4) + '" y="-90" width="8" height="12" fill="' + g + '" opacity=".6"/>';
+            }
+        }
+        return s;
+    },
+    fuji: function() {
+        return (
+            '<path d="M-170 0 L-34 -148 L-12 -156 L12 -156 L34 -148 L170 0 Z" fill="#4c5b86"/>' +
+            '<path d="M-36 -146 L-12 -156 L12 -156 L36 -146 L24 -136 L10 -146 L0 -132 L-12 -146 L-24 -134 Z" fill="#f1f4fa"/>'
+        );
+    },
+    statue: function() {
+        let s =
+            '<rect x="-32" y="-52" width="64" height="52" fill="#b9b2a2"/><rect x="-24" y="-64" width="48" height="12" fill="#c9c1b0"/>' +
+            '<path d="M-15 -64 L-10 -118 L10 -118 L15 -64 Z" fill="#6aa89a"/><circle cx="0" cy="-128" r="9" fill="#6aa89a"/>' +
+            '<path d="M8 -118 L24 -156 L32 -153 L14 -112 Z" fill="#6aa89a"/><path class="win" d="M25 -158 L29 -182 L36 -158 Z" fill="#ffd27a"/>';
+        [-50, -25, 0, 25, 50].forEach(function(a) {
+            s += '<path d="M0 -134 L' + a * 0.5 + " " + (-152 + Math.abs(a) * 0.15) + '" stroke="#6aa89a" stroke-width="3"/>';
+        });
+        return s;
+    },
+    clock: function(g) {
+        return (
+            '<rect x="-150" y="-44" width="150" height="44" fill="' + shade + '"/><rect x="-140" y="-60" width="26" height="16" fill="' + stone + '"/><rect x="-100" y="-56" width="30" height="12" fill="' + stone + '"/>' +
+            '<rect x="-16" y="-172" width="32" height="172" fill="#cbb98f"/><rect x="-21" y="-180" width="42" height="10" fill="#b8a578"/>' +
+            '<path d="M-16 -180 L0 -238 L16 -180 Z" fill="#6c7a8a"/>' +
+            '<circle class="win" cx="0" cy="-146" r="11" fill="' + g + '"/><circle cx="0" cy="-146" r="11" fill="none" stroke="' + ink + '" stroke-width="2"/>'
+        );
+    },
+    pyramid: function() {
+        return (
+            '<path d="M-170 0 L-70 -118 L30 0 Z" fill="#d9b66d"/><path d="M-70 -118 L30 0 L-14 0 Z" fill="#b9934e"/>' +
+            '<path d="M-40 0 L58 -172 L156 0 Z" fill="#e2c07a"/><path d="M58 -172 L156 0 L100 0 Z" fill="#bf9a52"/>' +
+            '<path d="M100 0 L140 -70 L180 0 Z" fill="#d6b269"/>'
+        );
+    },
+    opera: function(g) {
+        return (
+            '<rect x="-136" y="-14" width="272" height="14" fill="' + shade + '"/>' +
+            '<path d="M-124 -14 Q-116 -90 -44 -120 Q-56 -70 -52 -14 Z" fill="#f6f1e7"/>' +
+            '<path d="M-64 -14 Q-56 -122 30 -154 Q10 -82 18 -14 Z" fill="#fff"/>' +
+            '<path d="M-2 -14 Q8 -98 80 -126 Q64 -72 68 -14 Z" fill="#f6f1e7"/>' +
+            '<path d="M60 -14 Q70 -72 122 -90 Q110 -50 112 -14 Z" fill="#efe9dc"/>' +
+            '<rect class="win" x="-112" y="-12" width="224" height="3" fill="' + g + '" opacity=".7"/>'
+        );
+    },
+    christ: function() {
+        return (
+            '<path d="M-130 0 Q-70 -84 0 -96 Q70 -84 130 0 Z" fill="#3c5b4a"/>' +
+            '<rect x="-22" y="-124" width="44" height="30" fill="#d8d2c6"/>' +
+            '<path d="M-9 -124 L-8 -194 L8 -194 L9 -124 Z" fill="#ece6d8"/><rect x="-64" y="-190" width="128" height="9" rx="4" fill="#ece6d8"/><circle cx="0" cy="-202" r="8" fill="#ece6d8"/>'
+        );
+    },
+    pagoda: function(g) {
+        let s = '<rect x="-96" y="-8" width="192" height="8" fill="' + shade + '"/>';
+        for (let t = 0; t < 5; t++) {
+            let y = -8 - t * 36, w = 76 - t * 11;
+            s += '<rect x="' + -(w - 8) + '" y="' + (y - 26) + '" width="' + 2 * (w - 8) + '" height="26" fill="#e0cfa8"/>';
+            s += '<rect class="win" x="-6" y="' + (y - 20) + '" width="12" height="14" fill="' + g + '"/>';
+            s += '<path d="M' + -(w + 14) + " " + (y - 26) + " Q" + -w / 2 + " " + (y - 30) + " 0 " + (y - 52) + " Q" + w / 2 + " " + (y - 30) + " " + (w + 14) + " " + (y - 26) + ' Z" fill="#8c3b2f"/>';
+        }
+        return s + '<rect x="-2" y="-232" width="4" height="30" fill="' + goldColor + '"/>';
+    },
+    wall: function() {
+        return (
+            '<path d="M-180 0 L-180 -40 L-110 -70 L-40 -62 L30 -100 L110 -118 L180 -150 L180 0 Z" fill="#6b7a62"/>' +
+            '<path d="M-180 -44 L-110 -74 L-40 -66 L30 -104 L110 -122 L180 -154" fill="none" stroke="#a89878" stroke-width="10"/>' +
+            '<path d="M-180 -50 L-110 -80 L-40 -72 L30 -110 L110 -128 L180 -160" fill="none" stroke="#cdbb92" stroke-width="3" stroke-dasharray="6 6"/>' +
+            '<rect x="-52" y="-96" width="22" height="34" fill="#a89878"/><path d="M-56 -96 L-41 -112 L-26 -96 Z" fill="#7c4a4a"/>' +
+            '<rect x="20" y="-134" width="22" height="34" fill="#a89878"/><path d="M16 -134 L31 -150 L46 -134 Z" fill="#7c4a4a"/>'
+        );
+    },
+    castle: function(g) {
+        return (
+            '<rect x="-72" y="-72" width="144" height="72" fill="' + stone + '"/>' +
+            '<rect x="-98" y="-120" width="30" height="120" fill="' + shade + '"/><path d="M-102 -120 L-83 -164 L-64 -120 Z" fill="#6f7f9c"/>' +
+            '<rect x="68" y="-120" width="30" height="120" fill="' + shade + '"/><path d="M64 -120 L83 -164 L102 -120 Z" fill="#6f7f9c"/>' +
+            '<rect x="-18" y="-150" width="36" height="150" fill="' + stone + '"/><path d="M-24 -150 L0 -206 L24 -150 Z" fill="#7c4a4a"/>' +
+            '<rect class="win" x="-6" y="-120" width="12" height="18" fill="' + g + '"/><rect class="win" x="-44" y="-50" width="12" height="18" fill="' + g + '"/><rect class="win" x="32" y="-50" width="12" height="18" fill="' + g + '"/>' +
+            '<rect class="win" x="-89" y="-100" width="12" height="16" fill="' + g + '"/><rect class="win" x="77" y="-100" width="12" height="16" fill="' + g + '"/>'
+        );
+    },
+    cathedral: function(g) {
+        return (
+            '<rect x="-24" y="-82" width="48" height="82" fill="' + shade + '"/>' +
+            '<rect x="-72" y="-116" width="48" height="116" fill="' + stone + '"/><rect x="24" y="-116" width="48" height="116" fill="' + stone + '"/>' +
+            '<rect x="-72" y="-128" width="48" height="12" fill="' + shade + '"/><rect x="24" y="-128" width="48" height="12" fill="' + shade + '"/>' +
+            '<path d="M-6 -82 L0 -156 L6 -82 Z" fill="' + ink + '"/><circle class="win" cx="0" cy="-48" r="14" fill="' + g + '"/>' +
+            '<path d="M-58 0 V-62 a8 8 0 0 1 16 0 V0 Z" fill="' + ink + '"/><path d="M42 0 V-62 a8 8 0 0 1 16 0 V0 Z" fill="' + ink + '"/>'
+        );
+    },
+    mosque: function(g) {
+        let s =
+            '<rect x="-96" y="-60" width="192" height="60" fill="' + stone + '"/>' +
+            '<path d="M-60 -60 Q-60 -132 0 -132 Q60 -132 60 -60 Z" fill="#dcd5c5"/>' +
+            '<path d="M-96 -60 Q-96 -90 -78 -90 Q-60 -90 -60 -60 Z" fill="#dcd5c5"/><path d="M60 -60 Q60 -90 78 -90 Q96 -90 96 -60 Z" fill="#dcd5c5"/>';
+        [-128, 120].forEach(function(x) {
+            s += '<rect x="' + x + '" y="-176" width="9" height="176" fill="' + stone + '"/><path d="M' + (x - 2) + " -176 L" + (x + 4.5) + " -202 L" + (x + 11) + ' -176 Z" fill="' + goldColor + '"/>';
+        });
+        for (let i = -3; i <= 3; i++) {
+            s += '<path class="win" d="M' + (i * 22 - 5) + ' -4 v-30 a5 5 0 0 1 10 0 v30 z" fill="' + g + '" opacity=".75"/>';
+        }
+        return s + '<rect x="-1.5" y="-152" width="3" height="20" fill="' + goldColor + '"/>';
+    },
+    bridge: function() {
+        let s =
+            '<rect x="-200" y="-30" width="400" height="8" fill="#c0392b"/>' +
+            '<rect x="-98" y="-170" width="10" height="170" fill="#c0392b"/><rect x="88" y="-170" width="10" height="170" fill="#c0392b"/>' +
+            '<rect x="-102" y="-110" width="18" height="5" fill="#c0392b"/><rect x="84" y="-110" width="18" height="5" fill="#c0392b"/>' +
+            '<path d="M-200 -34 Q-150 -34 -94 -166 Q0 -40 94 -166 Q150 -34 200 -34" fill="none" stroke="#c0392b" stroke-width="3"/>';
+        for (let x = -80; x <= 80; x += 16) {
+            s += '<path d="M' + x + " -30 V" + (-34 - Math.abs(x) * 0.25) + '" stroke="#c0392b" stroke-width="1"/>';
+        }
+        return s;
+    },
+    temple: function() {
+        let s =
+            '<rect x="-128" y="-12" width="256" height="12" fill="' + shade + '"/><rect x="-118" y="-20" width="236" height="8" fill="' + stone + '"/>' +
+            '<rect x="-112" y="-108" width="224" height="88" fill="' + ink + '" opacity=".4"/>';
+        for (let i = 0; i < 8; i++) {
+            s += '<rect x="' + (-104 + i * 29) + '" y="-108" width="12" height="88" fill="' + stone + '"/>';
+        }
+        return s + '<rect x="-120" y="-122" width="240" height="14" fill="' + stone + '"/><path d="M-126 -122 L0 -164 L126 -122 Z" fill="' + stone + '"/>';
+    },
+    palm: drawPalms,
+    torii: function() {
+        return (
+            '<rect x="-72" y="-124" width="14" height="124" fill="#d2402f"/><rect x="58" y="-124" width="14" height="124" fill="#d2402f"/>' +
+            '<path d="M-110 -132 Q0 -114 110 -132 L116 -146 Q0 -128 -116 -146 Z" fill="#d2402f"/>' +
+            '<rect x="-84" y="-100" width="168" height="9" fill="#d2402f"/><rect x="-7" y="-124" width="14" height="24" fill="' + ink + '"/>'
+        );
+    },
+    skyline: function(g) {
+        let s = "";
+        [[-130, 40, 90], [-88, 30, 150], [-50, 34, 112], [42, 38, 140], [86, 30, 100], [124, 40, 72]].forEach(function(b, i) {
+            s += '<rect x="' + b[0] + '" y="' + -b[2] + '" width="' + b[1] + '" height="' + b[2] + '" fill="#39486a"/>';
+            for (let k = 0; k < 4; k++) {
+                s += '<rect class="win" x="' + (b[0] + 5 + (k % 2) * (b[1] / 2 - 2)) + '" y="' + (-b[2] + 12 + k * 18 + i * 3) + '" width="6" height="8" fill="' + g + '" opacity=".8"/>';
+            }
+        });
+        return s + '<path d="M-15 0 L-10 -120 L-6 -190 L0 -270 L6 -190 L10 -120 L15 0 Z" fill="#4a5a7c"/>';
+    },
+    arch: function(g) {
+        return (
+            '<path d="M-104 0 V-124 H104 V0 H72 V-84 Q0 -134 -72 -84 V0 Z" fill="' + stone + '"/>' +
+            '<rect x="-110" y="-146" width="220" height="24" fill="' + stone + '"/><rect x="-110" y="-152" width="220" height="6" fill="' + shade + '"/>' +
+            '<path class="win" d="M-66 0 V-80 Q0 -124 66 -80 V0 Z" fill="' + g + '" opacity=".28"/>'
+        );
+    },
+    canal: function(g) {
+        let s = "";
+        [["#b5654a", 100], ["#d9b37a", 124], ["#7a8fa6", 108], ["#c98d6b", 130], ["#8aa28c", 98]].forEach(function(h, i) {
+            let x = -100 + i * 40;
+            s += '<rect x="' + x + '" y="' + -h[1] + '" width="38" height="' + h[1] + '" fill="' + h[0] + '"/><path d="M' + (x - 2) + " " + -h[1] + " L" + (x + 19) + " " + (-h[1] - 22) + " L" + (x + 40) + " " + -h[1] + ' Z" fill="#6b4a3a"/>';
+            s += '<rect class="win" x="' + (x + 7) + '" y="' + (-h[1] + 18) + '" width="9" height="14" fill="' + g + '"/><rect class="win" x="' + (x + 22) + '" y="' + (-h[1] + 18) + '" width="9" height="14" fill="' + g + '"/><rect class="win" x="' + (x + 14) + '" y="' + (-h[1] + 52) + '" width="9" height="14" fill="' + g + '"/>';
+        });
+        return s;
+    },
+    alp: function() {
+        return (
+            '<path d="M-210 0 L-90 -122 L-60 -102 L-10 -196 L30 -144 L60 -164 L124 -82 L210 0 Z" fill="#5a6b95"/>' +
+            '<path d="M-10 -196 L-30 -156 L-14 -164 L0 -150 L16 -164 L30 -144 Z" fill="#f2f6fc"/><path d="M60 -164 L48 -142 L60 -148 L72 -140 Z" fill="#f2f6fc"/><path d="M-90 -122 L-100 -106 L-88 -110 L-76 -104 Z" fill="#f2f6fc"/>'
+        );
+    },
+    lighthouse: function(g) {
+        return (
+            '<path d="M-60 0 Q-30 -22 0 -12 Q30 -24 60 0 Z" fill="' + ink + '"/>' +
+            '<path d="M-20 -8 L-13 -142 L13 -142 L20 -8 Z" fill="#f1ece0"/>' +
+            '<path d="M-17 -38 L17 -38 L16 -58 L-16 -58 Z" fill="#c0392b"/><path d="M-15 -98 L15 -98 L14 -118 L-14 -118 Z" fill="#c0392b"/>' +
+            '<rect x="-18" y="-150" width="36" height="8" fill="' + ink + '"/><rect class="win" x="-10" y="-178" width="20" height="28" fill="' + g + '"/><path d="M-14 -178 L0 -198 L14 -178 Z" fill="#c0392b"/>'
+        );
+    },
+    dome: function() {
+        return drawDome("#3b6fc4");
+    },
+    gdome: function() {
+        return drawDome("#e0a93c");
+    },
+    pisa: function() {
+        let s = '<g transform="rotate(-6)"><rect x="-22" y="-150" width="44" height="150" fill="#f3efe4"/>';
+        for (let y = -20; y > -150; y -= 20) {
+            s += '<rect x="-22" y="' + y + '" width="44" height="3" fill="#cfc6b0"/>';
+            for (let c = -16; c <= 12; c += 8) {
+                s += '<rect x="' + c + '" y="' + (y + 5) + '" width="4" height="12" fill="#b9ae96"/>';
+            }
+        }
+        return s + '<rect x="-14" y="-172" width="28" height="22" fill="#e9e2d0"/><rect x="-17" y="-178" width="34" height="6" fill="#8a5a44"/></g>';
+    },
+    stones: function() {
+        let s = "";
+        [-90, -52, 14, 52].forEach(function(x) {
+            s += '<rect x="' + x + '" y="-74" width="18" height="74" fill="#8d8a86"/>';
+        });
+        return s + '<rect x="-96" y="-88" width="74" height="14" fill="#9a9792"/><rect x="8" y="-88" width="74" height="14" fill="#9a9792"/><rect x="-24" y="-52" width="16" height="52" fill="#7f7c78"/><rect x="26" y="-44" width="14" height="44" fill="#7f7c78"/>';
+    },
+    windmill: function(g) {
+        let s = "";
+        [[0, 1], [-96, 0.7]].forEach(function(m) {
+            s += '<g transform="translate(' + m[0] + ',0) scale(' + m[1] + ')">' +
+                '<path d="M-26 0 L-16 -112 L16 -112 L26 0 Z" fill="#cdbf9f"/><path d="M-20 -112 Q0 -140 20 -112 Z" fill="#7a3f2c"/><path class="win" d="M-6 0 V-24 a6 6 0 0 1 12 0 V0 Z" fill="' + g + '"/>' +
+                '<g transform="translate(0,-122)"><rect x="-3" y="-82" width="6" height="82" fill="#5d4a36"/><rect x="-3" y="0" width="6" height="82" fill="#5d4a36"/><rect x="-82" y="-3" width="82" height="6" fill="#5d4a36"/><rect x="0" y="-3" width="82" height="6" fill="#5d4a36"/>' +
+                '<rect x="6" y="-80" width="22" height="50" fill="none" stroke="#5d4a36" stroke-width="2"/><rect x="-28" y="30" width="22" height="50" fill="none" stroke="#5d4a36" stroke-width="2"/><rect x="30" y="6" width="50" height="22" fill="none" stroke="#5d4a36" stroke-width="2"/><rect x="-80" y="-28" width="50" height="22" fill="none" stroke="#5d4a36" stroke-width="2"/></g></g>';
+        });
+        return s;
+    },
+    moai: function() {
+        let s = "";
+        [[-70, 0.85], [0, 1.1], [72, 0.9]].forEach(function(m) {
+            s += '<g transform="translate(' + m[0] + ',0) scale(' + m[1] + ')"><path d="M-15 0 L-19 -92 Q-19 -116 0 -116 Q19 -116 19 -92 L15 0 Z" fill="#7a7068"/><rect x="-15" y="-98" width="30" height="8" fill="#5a524a"/><path d="M-3 -90 L3 -90 L2 -62 L-2 -62 Z" fill="#6b625a"/></g>';
+        });
+        return s;
+    },
+};
+
 function houseShape(type, x, y, glow) {
+    // a famous place instead of a house
+    if (monuments[type]) {
+        // very tall places are drawn a little smaller so they fit in the wide picture
+        let size = { tower: 0.85, skyline: 0.85, clock: 0.9, pagoda: 0.9 }[type] || 1;
+        return '<g class="house" transform="translate(' + x + "," + y + ") scale(" + size + ')">' + monuments[type](glow) + "</g>";
+    }
     let s = '<g class="house" transform="translate(' + x + "," + y + ')">';
     if (type === "glass") {
         s +=
@@ -917,13 +1277,13 @@ function houseShape(type, x, y, glow) {
     return s + "</g>";
 }
 
-function makeScene(preset, houseType, seed, houseX) {
+function makeScene(preset, houseType, seed, houseX, view) {
     let p = presets[preset] || presets.dusk;
     let rand = seeded(seed || 7);
     let id = "sc" + sceneCount++;
     let hx = houseX || 420;
     let svg =
-        '<svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>' +
+        '<svg class="scene" viewBox="' + (view || "0 0 800 500") + '" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>' +
         '<linearGradient id="' +
         id +
         's" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' +
@@ -1041,11 +1401,13 @@ function makeScene(preset, houseType, seed, houseX) {
     svg +=
         '<g class="layer" data-depth="18"><ellipse cx="' +
         hx +
-        '" cy="354" rx="150" ry="16" fill="' +
+        '" cy="354" rx="' +
+        (monuments[houseType] ? 230 : 150) +
+        '" ry="16" fill="' +
         p.land +
         '"/>' +
         houseShape(houseType, hx, 352, p.glow);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 5 && !monuments[houseType]; i++) {
         svg += pine(hx - 170 + i * 26 + rand() * 12, 354, 40 + rand() * 30, p.land);
     }
     svg += "</g>";
@@ -1158,6 +1520,10 @@ if (navLinks && !session) {
 }
 if (navLinks) {
     let current = location.pathname.split("/").pop() || "index.html";
+    // a country page belongs to the Destinations link
+    if (current === "country.html") {
+        current = "destinations.html";
+    }
     navLinks.querySelectorAll("a").forEach(function(a) {
         a.classList.toggle("active", a.getAttribute("href") === current);
     });
@@ -1669,7 +2035,7 @@ if (hTrack) {
                 p = first[name];
             let a = document.createElement("a");
             a.className = "hcard";
-            a.href = "explore.html?q=" + encodeURIComponent(name);
+            a.href = c ? "country.html?c=" + c.code : "explore.html?q=" + encodeURIComponent(name);
             a.innerHTML =
                 '<div class="scene-box"></div><div class="hinfo">' +
                 (c ? flagImg(c.code) : "") +
@@ -2130,6 +2496,130 @@ if (favBox && session) {
 }
 
 
+// Country page: a slideshow of the famous places, then every stay in that country
+let countryHero = document.getElementById("countryHero");
+
+if (countryHero) {
+    let code = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
+    let country = countries.find(function(c) {
+        return c.code === code;
+    });
+    if (!country) {
+        location.href = "destinations.html";
+    } else {
+        document.title = "StayNest | " + country.name;
+        document.getElementById("cFlag").innerHTML = flagImg(country.code);
+        document.getElementById("cName").textContent = country.name;
+        document.getElementById("cTitleName").textContent = country.name;
+
+        // The slides: every famous place is a picture with its own sky
+        let places = placesOf(country);
+        let looks = ["gold", "day", "dusk", "dawn", "night", "mist"];
+        let offset = country.code.charCodeAt(0) + country.code.charCodeAt(1);
+        let stage = document.getElementById("mStage");
+        let dotBox = document.getElementById("mDots");
+        let slides = [];
+        let dots = [];
+        let current = 0;
+        let timer = null;
+
+        places.forEach(function(place, i) {
+            let slide = document.createElement("div");
+            slide.className = "mslide";
+            slide.innerHTML = '<div class="scene-box"></div>';
+            let box = slide.querySelector(".scene-box");
+            let kind = monuments[place.kind] ? place.kind : "alp";
+            // The picture is cropped to a wide strip; on a phone the place stands in the middle
+            box.innerHTML = makeScene(looks[(i * 2 + offset) % looks.length], kind, offset + i * 17, window.innerWidth < 850 ? 400 : 560, "0 110 800 268");
+            // Real photos are used when they exist: Images/places/in-1.jpg, in-2.jpg ...
+            loadPhotos(["places/" + country.code + "-" + (i + 1) + ".jpg"], function(urls) {
+                if (urls.length > 0) {
+                    let photo = document.createElement("div");
+                    photo.className = "mphoto";
+                    photo.style.backgroundImage = "url('" + urls[0] + "')";
+                    slide.appendChild(photo);
+                }
+            });
+            stage.appendChild(slide);
+            slides.push(slide);
+
+            let dot = document.createElement("button");
+            dot.type = "button";
+            dot.setAttribute("aria-label", place.name);
+            dot.addEventListener("click", function() {
+                show(i);
+                restart();
+            });
+            dotBox.appendChild(dot);
+            dots.push(dot);
+        });
+
+        function show(i) {
+            let old = slides[current];
+            current = (i + slides.length) % slides.length;
+            dots.forEach(function(d, k) {
+                d.classList.toggle("on", k === current);
+            });
+            document.getElementById("mPlace").textContent = places[current].name;
+            document.getElementById("mCity").textContent = places[current].city + ", " + country.name;
+            document.getElementById("mCount").textContent = String(current + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+            if (!window.gsap) {
+                slides.forEach(function(s, k) {
+                    s.style.opacity = k === current ? 1 : 0;
+                    s.style.visibility = k === current ? "visible" : "hidden";
+                });
+                return;
+            }
+            if (old !== slides[current]) {
+                gsap.to(old, { autoAlpha: 0, duration: 1.2 });
+            }
+            gsap.fromTo(slides[current], { autoAlpha: 0, scale: 1.06 }, { autoAlpha: 1, scale: 1, duration: 1.4, ease: "power2.out" });
+            gsap.fromTo("#mPlace, #mCity", { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.12, ease: "power3.out" });
+        }
+
+        function restart() {
+            clearInterval(timer);
+            if (slides.length > 1) {
+                timer = setInterval(function() {
+                    show(current + 1);
+                }, 6500);
+            }
+        }
+
+        document.getElementById("mPrev").addEventListener("click", function() {
+            show(current - 1);
+            restart();
+        });
+        document.getElementById("mNext").addEventListener("click", function() {
+            show(current + 1);
+            restart();
+        });
+        show(0);
+        restart();
+
+        // Below the slideshow: all the stays in this country
+        let stays = DB.get("properties", []).filter(function(p) {
+            return p.country === country.name;
+        });
+        document.getElementById("cCount").textContent = stays.length + (stays.length === 1 ? " stay" : " stays") + " in " + country.name;
+        if (stays.length > 0) {
+            buildCards("countryGrid", stays);
+        } else {
+            document.getElementById("countryGrid").innerHTML =
+                '<p class="empty">No stays in ' + esc(country.name) + " yet. Here are some in " + esc(country.region) + ".</p>";
+            let near = DB.get("properties", []).filter(function(p) {
+                return regionOf(p.country) === country.region;
+            });
+            if (near.length > 0) {
+                document.getElementById("nearby").hidden = false;
+                document.getElementById("nearTitle").textContent = "Stays in " + country.region;
+                buildCards("nearGrid", near.slice(0, 4));
+            }
+        }
+    }
+}
+
+
 // Destinations and Contact pages
 let destGrid = document.getElementById("destGrid");
 if (destGrid) {
@@ -2147,8 +2637,8 @@ if (destGrid) {
             return (
                 '<a class="ctile" data-region="' +
                 c.region +
-                '" href="explore.html?q=' +
-                encodeURIComponent(c.name) +
+                '" href="country.html?c=' +
+                c.code +
                 '">' +
                 flagImg(c.code) +
                 "<div><h3>" +
