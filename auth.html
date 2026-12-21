@@ -5,25 +5,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StayNest | Account</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300..600&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     <meta name="theme-color" content="#0e2530">
-    <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("sn_theme"))||"light"}catch(e){}</script>
+    <script>
+        // Apply the saved theme before the page shows, so there is no white flash
+        try {
+            document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("sn_theme")) || "light";
+        } catch (e) {}
+    </script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
+
 <body class="plain">
     <main class="auth">
         <div class="auth-img">
-            <div class="scene-box" data-scene="dusk" data-house="glass" data-seed="12" data-x="430" data-photos="auth1.jpg,auth2.jpg"></div>
-            <div><h2 id="sideTitle">Your next adventure awaits</h2><p id="sideText">Log in and pick up where you left off.</p></div>
+            <div class="scene-box" data-scene="dusk" data-house="glass" data-seed="12" data-x="430"
+                data-photos="auth1.jpg,auth2.jpg"></div>
+            <div>
+                <h2 id="sideTitle">Your next adventure awaits</h2>
+                <p id="sideText">Log in and pick up where you left off.</p>
+            </div>
         </div>
+        <!-- ================================== Body -> Section1 code ends here ================================== -->
+
 
         <div class="auth-side">
             <button class="icon-btn floating" id="themeBtn" aria-label="Toggle dark mode"></button>
-            <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> StayNest</a>
+            <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> <span>Stay<em>Nest</em></span></a>
 
             <form id="loginForm" class="auth-form">
                 <h1>Welcome back</h1>
@@ -42,10 +55,21 @@
                 <h1>Create an account</h1>
                 <p class="sub">Start booking your perfect stay.</p>
                 <label for="fullName">Full name</label><input type="text" id="fullName" required>
-                <label for="userName">Username</label><input type="text" id="userName" required>
-                <label for="signupEmail">Email</label><input type="email" id="signupEmail" required>
+                <label for="userName">Username</label><input type="text" id="userName" required> <label for="signupEmail">Email</label
+                ><input type="email" id="signupEmail" required>
                 <label>Verification code</label>
-                <div class="otp"><input maxlength="1" inputmode="numeric" aria-label="Digit 1"><input maxlength="1" inputmode="numeric" aria-label="Digit 2"><input maxlength="1" inputmode="numeric" aria-label="Digit 3"><input maxlength="1" inputmode="numeric" aria-label="Digit 4"><input maxlength="1" inputmode="numeric" aria-label="Digit 5"><input maxlength="1" inputmode="numeric" aria-label="Digit 6"></div>
+                <div class="otp">
+                    <input maxlength="1" inputmode="numeric" aria-label="Digit 1"><input
+                        maxlength="1"
+                        inputmode="numeric"
+                        aria-label="Digit 2"><input maxlength="1" inputmode="numeric" aria-label="Digit 3"><input
+                        maxlength="1"
+                        inputmode="numeric"
+                        aria-label="Digit 4"><input maxlength="1" inputmode="numeric" aria-label="Digit 5"><input
+                        maxlength="1"
+                        inputmode="numeric"
+                        aria-label="Digit 6">
+                </div>
                 <button type="button" class="link-btn" id="sendCode">Send code</button>
                 <label for="pw1">Password</label><input type="password" id="pw1" minlength="6" required>
                 <label for="pw2">Confirm password</label><input type="password" id="pw2" minlength="6" required>
@@ -58,13 +82,16 @@
                 <h1>Forgot password</h1>
                 <p class="sub">Enter your email to reset your password.</p>
                 <label for="forgotEmail">Email</label><input type="email" id="forgotEmail" required>
-                <div id="newPwBox" hidden><label for="newPw">New password</label><input type="password" id="newPw" minlength="6"></div>
+                <div id="newPwBox" hidden>
+                    <label for="newPw">New password</label><input type="password" id="newPw" minlength="6">
+                </div>
                 <button class="btn" type="submit">Reset password</button>
                 <p class="msg" id="forgotMsg"></p>
                 <p class="small">Remember your password? <a href="#login" data-show="login">Log in</a></p>
             </form>
         </div>
+        <!-- ================================== Body -> Section2 code ends here ================================== -->
+
     </main>
 </body>
-
 </html>

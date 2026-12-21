@@ -5,29 +5,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StayNest | Help Center</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300..600&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     <meta name="theme-color" content="#0e2530">
-    <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("sn_theme"))||"light"}catch(e){}</script>
+    <script>
+        // Apply the saved theme before the page shows, so there is no white flash
+        try {
+            document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("sn_theme")) || "light";
+        } catch (e) {}
+    </script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
+
 <body class="plain">
     <header id="navbar">
-        <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> StayNest</a>
-        <nav><ul id="navLinks"><li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+        <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> <span>Stay<em>Nest</em></span></a>
+        <nav>
+            <ul id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
         <div class="nav-right">
             <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"></button>
             <div class="nav-btns" id="navButtons">
                 <a href="auth.html#login">Log In</a>
                 <a href="auth.html#signup" class="fill">Sign Up</a>
             </div>
-            <button class="icon-btn menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            <button class="icon-btn menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
         </div>
     </header>
-    <!-- ================================== Header code ends here ================================== -->
 
     <main>
         <header class="page-hero">
@@ -35,26 +51,82 @@
             <h1>Help Center</h1>
             <p>Quick answers to common questions.</p>
         </header>
+        <!-- ================================== Body -> Section1 code ends here ================================== -->
+
 
         <section class="content">
-            <details class="faq reveal"><summary>How do I book a stay?</summary><p>Open a property, choose your check-in and check-out dates and the number of guests, then press Request to book. You need to be logged in. Your request appears in My Trips with the status pending.</p></details>
-            <details class="faq reveal"><summary>Can I cancel a booking?</summary><p>Yes. Open My Trips and press Cancel next to the booking. The dates become available for other guests again.</p></details>
-            <details class="faq reveal"><summary>Why can't I book some dates?</summary><p>Those dates already have a booking for that property. Choose different dates or look at another stay.</p></details>
-            <details class="faq reveal"><summary>Who can write a review?</summary><p>Only guests who have booked that stay. You can write one review per stay, and it shows on the property page and updates the rating.</p></details>
-            <details class="faq reveal"><summary>How do I save a stay?</summary><p>Press the heart on a property page. Saved stays appear on the Saved page. You need to be logged in.</p></details>
-            <details class="faq reveal"><summary>I forgot my password.</summary><p>Open Log In, choose Forgot password, enter your email and set a new password.</p></details>
-            <details class="faq reveal"><summary>Does the site take payments?</summary><p>No. This is a demonstration site, so bookings are requests only and no payment is taken.</p></details>
-            <details class="faq reveal"><summary>Can I use dark mode?</summary><p>Yes. Press the moon button in the top bar. The site remembers your choice.</p></details>
-            <p style="margin-top:26px">Still stuck? <a href="contact.html" style="text-decoration:underline;font-weight:600">Contact us</a>.</p>
+            <details class="faq reveal">
+                <summary>How do I book a stay?</summary>
+                <p>
+                    Open a property, choose your check-in and check-out dates and the number of guests, then press Request to book. You
+                    need to be logged in. Your request appears in My Trips with the status pending.
+                </p>
+            </details>
+            <details class="faq reveal">
+                <summary>Can I cancel a booking?</summary>
+                <p>Yes. Open My Trips and press Cancel next to the booking. The dates become available for other guests again.</p>
+            </details>
+            <details class="faq reveal">
+                <summary>Why can't I book some dates?</summary>
+                <p>Those dates already have a booking for that property. Choose different dates or look at another stay.</p>
+            </details>
+            <details class="faq reveal">
+                <summary>Who can write a review?</summary>
+                <p>
+                    Only guests who have booked that stay. You can write one review per stay, and it shows on the property page and
+                    updates the rating.
+                </p>
+            </details>
+            <details class="faq reveal">
+                <summary>How do I save a stay?</summary>
+                <p>Press the heart on a property page. Saved stays appear on the Saved page. You need to be logged in.</p>
+            </details>
+            <details class="faq reveal">
+                <summary>I forgot my password.</summary>
+                <p>Open Log In, choose Forgot password, enter your email and set a new password.</p>
+            </details>
+            <details class="faq reveal">
+                <summary>Does the site take payments?</summary>
+                <p>No. This is a demonstration site, so bookings are requests only and no payment is taken.</p>
+            </details>
+            <details class="faq reveal">
+                <summary>Can I use dark mode?</summary>
+                <p>Yes. Press the moon button in the top bar. The site remembers your choice.</p>
+            </details>
+            <p class="more">
+                Still stuck? <a href="contact.html" class="underline bold">Contact us</a>.
+            </p>
         </section>
+        <!-- ================================== Body -> Section2 code ends here ================================== -->
+
     </main>
 
     <footer>
-        <div><h3>StayNest</h3><p>Your trusted property booking platform. Find unique stays around the world.</p></div>
-        <div><h3>Explore</h3><ul><li><a href="explore.html">Properties</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="about.html">About us</a></li><li><a href="auth.html#login">Log In</a></li><li><a href="auth.html#signup">Sign Up</a></li></ul></div>
-        <div><h3>Support</h3><ul><li><a href="help.html">Help Center</a></li><li><a href="cancellation.html">Cancellation Policy</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        <div>
+            <h3>Stay<em>Nest</em></h3>
+            <p>Your trusted property booking platform. Find unique stays around the world.</p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="explore.html">Properties</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="auth.html#login">Log In</a></li>
+                <li><a href="auth.html#signup">Sign Up</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Support</h3>
+            <ul>
+                <li><a href="help.html">Help Center</a></li>
+                <li><a href="cancellation.html">Cancellation Policy</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
         <p class="copy">&copy; 2026 StayNest. All rights reserved.</p>
+        <div class="watermark" aria-hidden="true">Stay<em>Nest</em></div>
     </footer>
+    <!-- ================================== Footer code ends here ================================== -->
 </body>
-
 </html>

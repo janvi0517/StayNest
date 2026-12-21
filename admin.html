@@ -5,26 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StayNest | Admin</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300..600&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     <meta name="theme-color" content="#0e2530">
-    <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("sn_theme"))||"light"}catch(e){}</script>
+    <script>
+        // Apply the saved theme before the page shows, so there is no white flash
+        try {
+            document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("sn_theme")) || "light";
+        } catch (e) {}
+    </script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <script>
         // Only admin accounts may open this page. (This check runs in the browser, so a real site must also check on the server.)
         try {
             let s = JSON.parse(localStorage.getItem("sn_session"));
-            if (!s || s.role !== "admin") { location.replace("auth.html#login"); }
-        } catch (e) { location.replace("auth.html#login"); }
+            if (!s || s.role !== "admin") {
+                location.replace("auth.html#login");
+            }
+        } catch (e) {
+            location.replace("auth.html#login");
+        }
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
+
 <body>
     <main class="admin" id="adminPage">
         <aside class="side">
-            <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> StayNest</a>
+            <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> <span>Stay<em>Nest</em></span></a>
             <a data-tab="overview" class="on"><i class="fa-solid fa-table-columns"></i> Overview</a>
             <a data-tab="bookings"><i class="fa-solid fa-calendar-check"></i> Bookings</a>
             <a data-tab="users"><i class="fa-solid fa-user"></i> Users</a>
@@ -33,36 +44,152 @@
             <a data-tab="messages"><i class="fa-solid fa-envelope"></i> Messages</a>
             <a href="explore.html"><i class="fa-solid fa-arrow-up-right-from-square"></i> View site</a>
         </aside>
+        <!-- ================================== Body -> Section1 code ends here ================================== -->
+
 
         <div class="main">
             <div class="bar">
                 <h1>Admin dashboard</h1>
-                <div><button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"></button><button id="demoOn">Load demo data</button><button id="demoOff">Remove demo data</button><button id="adminLogout">Log out</button></div>
+                <div>
+                    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"></button
+                    ><button id="demoOn">Load demo data</button><button id="demoOff">Remove demo data</button
+                    ><button id="adminLogout">Log out</button>
+                </div>
             </div>
 
             <div class="tab show" id="tab-overview">
                 <div class="stat-row">
-                    <div class="stat" style="--c:#2f9e6b"><p>Total revenue (confirmed)</p><h2 data-end="0">$0</h2></div>
-                    <div class="stat" style="--c:#2d5aa8"><p>Bookings today</p><h2 data-end="0">0</h2></div>
-                    <div class="stat" style="--c:#f4b04a"><p>Active users</p><h2 data-end="0">0</h2></div>
-                    <div class="stat" style="--c:#8a5fd0"><p>New users (7 days)</p><h2 data-end="0">0</h2></div>
+                    <div class="stat green">
+                        <p>Total revenue (confirmed)</p>
+                        <h2 data-end="0">$0</h2>
+                    </div>
+                    <div class="stat blue">
+                        <p>Bookings today</p>
+                        <h2 data-end="0">0</h2>
+                    </div>
+                    <div class="stat yellow">
+                        <p>Active users</p>
+                        <h2 data-end="0">0</h2>
+                    </div>
+                    <div class="stat purple">
+                        <p>New users (7 days)</p>
+                        <h2 data-end="0">0</h2>
+                    </div>
                 </div>
                 <div class="charts">
-                    <div class="chart"><h3>Last 7 days: revenue (green) and bookings (blue)</h3><svg viewBox="0 0 300 120" preserveAspectRatio="none" id="lineChart"></svg><div class="axis" id="lineAxis"></div></div>
-                    <div class="chart"><h3>Bookings by city</h3><div class="cols" id="cityChart"></div></div>
-                    <div class="chart"><h3>Booking status</h3><div class="pie-row"><div class="pie" id="pie"></div><ul class="legend" id="legend"></ul></div></div>
-                    <div class="chart"><h3>Top countries</h3><ul class="rows" id="countryList"></ul></div>
+                    <div class="chart">
+                        <h3>Last 7 days: revenue (green) and bookings (blue)</h3>
+                        <svg viewBox="0 0 300 120" preserveAspectRatio="none" id="lineChart"></svg>
+                        <div class="axis" id="lineAxis"></div>
+                    </div>
+                    <div class="chart">
+                        <h3>Bookings by city</h3>
+                        <div class="cols" id="cityChart"></div>
+                    </div>
+                    <div class="chart">
+                        <h3>Booking status</h3>
+                        <div class="pie-row">
+                            <div class="pie" id="pie"></div>
+                            <ul class="legend" id="legend"></ul>
+                        </div>
+                    </div>
+                    <div class="chart">
+                        <h3>Top countries</h3>
+                        <ul class="rows" id="countryList"></ul>
+                    </div>
                 </div>
-                <div class="recent"><h2>Recent bookings</h2><table><thead><tr><th>Booking ID</th><th>Guest</th><th>Property</th><th>Dates</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="recentBody"></tbody></table></div>
+                <div class="recent">
+                    <h2>Recent bookings</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Guest</th>
+                                <th>Property</th>
+                                <th>Dates</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentBody"></tbody>
+                    </table>
+                </div>
             </div>
 
-            <div class="tab" id="tab-bookings"><div class="recent"><h2>All bookings</h2><table><thead><tr><th>Booking ID</th><th>Guest</th><th>Property</th><th>Dates</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookingsBody"></tbody></table></div></div>
+            <div class="tab" id="tab-bookings">
+                <div class="recent">
+                    <h2>All bookings</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Guest</th>
+                                <th>Property</th>
+                                <th>Dates</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsBody"></tbody>
+                    </table>
+                </div>
+            </div>
 
-            <div class="tab" id="tab-users"><div class="recent"><h2>Guests</h2><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Status</th><th>Action</th></tr></thead><tbody id="usersBody"></tbody></table></div></div>
+            <div class="tab" id="tab-users">
+                <div class="recent">
+                    <h2>Guests</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Joined</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersBody"></tbody>
+                    </table>
+                </div>
+            </div>
 
-            <div class="tab" id="tab-reviews"><div class="recent"><h2>All reviews</h2><table><thead><tr><th>Guest</th><th>Property</th><th>Rating</th><th>Review</th><th>Action</th></tr></thead><tbody id="reviewsBody"></tbody></table></div></div>
+            <div class="tab" id="tab-reviews">
+                <div class="recent">
+                    <h2>All reviews</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Guest</th>
+                                <th>Property</th>
+                                <th>Rating</th>
+                                <th>Review</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reviewsBody"></tbody>
+                    </table>
+                </div>
+            </div>
 
-            <div class="tab" id="tab-messages"><div class="recent"><h2>Messages from the contact page</h2><table><thead><tr><th>From</th><th>Subject</th><th>Message</th><th>Date</th><th>Action</th></tr></thead><tbody id="messagesBody"></tbody></table></div></div>
+            <div class="tab" id="tab-messages">
+                <div class="recent">
+                    <h2>Messages from the contact page</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>From</th>
+                                <th>Subject</th>
+                                <th>Message</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messagesBody"></tbody>
+                    </table>
+                </div>
+            </div>
 
             <div class="tab" id="tab-listings">
                 <form class="panel" id="listingForm">
@@ -70,23 +197,57 @@
                     <div class="form-grid">
                         <label class="wide">Name<input name="name" required></label>
                         <label>City<input name="city" required></label>
-                        <label>Country<input name="country" list="countryNames" required></label><datalist id="countryNames"></datalist>
+                        <label>Country<input name="country" list="countryNames" required></label
+                        ><datalist id="countryNames"></datalist>
                         <label>Price per night ($)<input name="price" type="number" min="1" required></label>
                         <label>Beds<input name="beds" type="number" min="1" value="1" required></label>
                         <label>Baths<input name="baths" type="number" min="1" value="1" required></label>
                         <label>Max guests<input name="guests" type="number" min="1" value="2" required></label>
-                        <label>Picture style<select name="scene"><option>dusk</option><option>night</option><option>dawn</option><option>day</option><option>snow</option><option>forest</option><option>gold</option><option>mist</option></select></label>
-                        <label>House<select name="house"><option>cabin</option><option>glass</option><option>villa</option></select></label>
-                        <label class="wide">Categories (beach, mountains, cabins, lakeside, city, countryside, views)<input name="tags" placeholder="beach, views"></label>
-                        <label class="wide">Photos (file names in Images/ or links, comma separated)<input name="photos" placeholder="p1.jpg, p1b.jpg"></label>
+                        <label>Picture style<select name="scene">
+                                <option>dusk</option>
+                                <option>night</option>
+                                <option>dawn</option>
+                                <option>day</option>
+                                <option>snow</option>
+                                <option>forest</option>
+                                <option>gold</option>
+                                <option>mist</option>
+                            </select></label
+                        >
+                        <label>House<select name="house">
+                                <option>cabin</option>
+                                <option>glass</option>
+                                <option>villa</option>
+                            </select></label
+                        >
+                        <label class="wide"
+                            >Categories (beach, mountains, cabins, lakeside, city, countryside, views)<input
+                                name="tags"
+                                placeholder="beach, views"></label>
+                        <label class="wide"
+                            >Photos (file names in Images/ or links, comma separated)<input name="photos" placeholder="p1.jpg, p1b.jpg"></label>
                         <label class="wide">Description<input name="desc" required></label>
                     </div>
-                    <button class="btn dark" type="submit" style="margin-top:16px">Add listing</button>
+                    <button class="btn dark form-btn" type="submit">Add listing</button>
                 </form>
-                <div class="recent"><h2>All listings</h2><table><thead><tr><th>Name</th><th>Place</th><th>Price</th><th>Action</th></tr></thead><tbody id="listingsBody"></tbody></table></div>
+                <div class="recent">
+                    <h2>All listings</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Place</th>
+                                <th>Price</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listingsBody"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
+        <!-- ================================== Body -> Section2 code ends here ================================== -->
+
     </main>
 </body>
-
 </html>

@@ -5,29 +5,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StayNest | About</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300..600&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
     <meta name="theme-color" content="#0e2530">
-    <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("sn_theme"))||"light"}catch(e){}</script>
+    <script>
+        // Apply the saved theme before the page shows, so there is no white flash
+        try {
+            document.documentElement.dataset.theme = JSON.parse(localStorage.getItem("sn_theme")) || "light";
+        } catch (e) {}
+    </script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
+
 <body class="plain">
     <header id="navbar">
-        <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> StayNest</a>
-        <nav><ul id="navLinks"><li><a href="index.html">Home</a></li><li><a href="explore.html">Explore</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+        <a href="index.html" class="logo"><i class="fa-solid fa-house-chimney-window"></i> <span>Stay<em>Nest</em></span></a>
+        <nav>
+            <ul id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="explore.html">Explore</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
         <div class="nav-right">
             <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode"></button>
             <div class="nav-btns" id="navButtons">
                 <a href="auth.html#login">Log In</a>
                 <a href="auth.html#signup" class="fill">Sign Up</a>
             </div>
-            <button class="icon-btn menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+            <button class="icon-btn menu" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
         </div>
     </header>
-    <!-- ================================== Header code ends here ================================== -->
 
     <main>
         <header class="page-hero">
@@ -35,35 +51,91 @@
             <h1>About StayNest</h1>
             <p>A simple way to find a quiet place to stay, and to book it in a minute.</p>
         </header>
+        <!-- ================================== Body -> Section1 code ends here ================================== -->
+
 
         <section class="content reveal">
             <h2>Our story</h2>
-            <p>StayNest is a property booking website that connects guests with homes, cabins and apartments in calm places. This version is a college project built with plain HTML, CSS, JavaScript and GSAP.</p>
-            <p>Guests can search and filter stays, save favourites, request a booking, manage their trips and leave a review after they have booked. Admins manage listings, guests, bookings, reviews and messages from a private dashboard.</p>
+            <p>
+                StayNest is a property booking website that connects guests with homes, cabins and apartments in calm places. This
+                version is a college project built with plain HTML, CSS, JavaScript and GSAP.
+            </p>
+            <p>
+                Guests can search and filter stays, save favourites, request a booking, manage their trips and leave a review after they
+                have booked. Admins manage listings, guests, bookings, reviews and messages from a private dashboard.
+            </p>
         </section>
+        <!-- ================================== Body -> Section2 code ends here ================================== -->
 
-        <section style="padding-top:0">
-            <h2 class="title">How it works</h2>
+
+        <section class="no-top">
+            <p class="eyebrow">Simple by design</p>
+            <h2 class="title">How it <em>works</em></h2>
             <div class="cards3">
-                <div class="step reveal"><i class="fa-solid fa-magnifying-glass"></i><h3>1. Search</h3><p>Filter by place, dates, guests, bedrooms and price to find the right stay.</p></div>
-                <div class="step reveal"><i class="fa-solid fa-calendar-check"></i><h3>2. Request</h3><p>Pick your dates and send a booking request. Dates that are taken are blocked.</p></div>
-                <div class="step reveal"><i class="fa-solid fa-star"></i><h3>3. Stay and review</h3><p>Manage the trip from My Trips and share a review of your stay.</p></div>
+                <div class="step reveal">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <h3>1. Search</h3>
+                    <p>Filter by place, dates, guests, bedrooms and price to find the right stay.</p>
+                </div>
+                <div class="step reveal">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <h3>2. Request</h3>
+                    <p>Pick your dates and send a booking request. Dates that are taken are blocked.</p>
+                </div>
+                <div class="step reveal">
+                    <i class="fa-solid fa-star"></i>
+                    <h3>3. Stay and review</h3>
+                    <p>Manage the trip from My Trips and share a review of your stay.</p>
+                </div>
             </div>
         </section>
+        <!-- ================================== Body -> Section3 code ends here ================================== -->
 
-        <div class="band" style="padding-bottom:70px">
-            <div><h2 data-stat="stays">0</h2><p>stays to book</p></div>
-            <div><h2 data-stat="countries">0</h2><p>countries</p></div>
-            <div><h2 data-stat="guests">0</h2><p>guests joined</p></div>
+
+        <div class="band band-end">
+            <div>
+                <h2 data-stat="stays">0</h2>
+                <p>stays to book</p>
+            </div>
+            <div>
+                <h2 data-stat="countries">0</h2>
+                <p>countries</p>
+            </div>
+            <div>
+                <h2 data-stat="guests">0</h2>
+                <p>guests joined</p>
+            </div>
         </div>
+        <!-- ================================== Body -> Section4 code ends here ================================== -->
+
     </main>
 
     <footer>
-        <div><h3>StayNest</h3><p>Your trusted property booking platform. Find unique stays around the world.</p></div>
-        <div><h3>Explore</h3><ul><li><a href="explore.html">Properties</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="about.html">About us</a></li><li><a href="auth.html#login">Log In</a></li><li><a href="auth.html#signup">Sign Up</a></li></ul></div>
-        <div><h3>Support</h3><ul><li><a href="help.html">Help Center</a></li><li><a href="cancellation.html">Cancellation Policy</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        <div>
+            <h3>Stay<em>Nest</em></h3>
+            <p>Your trusted property booking platform. Find unique stays around the world.</p>
+        </div>
+        <div>
+            <h3>Explore</h3>
+            <ul>
+                <li><a href="explore.html">Properties</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="auth.html#login">Log In</a></li>
+                <li><a href="auth.html#signup">Sign Up</a></li>
+            </ul>
+        </div>
+        <div>
+            <h3>Support</h3>
+            <ul>
+                <li><a href="help.html">Help Center</a></li>
+                <li><a href="cancellation.html">Cancellation Policy</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
         <p class="copy">&copy; 2026 StayNest. All rights reserved.</p>
+        <div class="watermark" aria-hidden="true">Stay<em>Nest</em></div>
     </footer>
+    <!-- ================================== Footer code ends here ================================== -->
 </body>
-
 </html>

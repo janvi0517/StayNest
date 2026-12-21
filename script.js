@@ -996,6 +996,12 @@ function makeScene(preset, houseType, seed, houseX) {
             (cy - 6) +
             '" rx="30" ry="10"/></g>';
     }
+    if (preset === "night") {
+        // Northern lights above the mountains
+        svg +=
+            '<defs><linearGradient id="' + id + 'a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5dffb0" stop-opacity="0"/><stop offset=".45" stop-color="#4de3c1" stop-opacity=".5"/><stop offset="1" stop-color="#9b6bff" stop-opacity="0"/></linearGradient></defs>' +
+            '<path class="aurora" d="M-40 150 Q160 70 360 130 T800 100 L840 230 Q620 190 420 240 T-40 250 Z" fill="url(#' + id + 'a)" opacity=".75"/>';
+    }
     svg += ridge(rand, 250, 110, p.m[0], 4) + ridge(rand, 290, 90, p.m[1], 8) + ridge(rand, 325, 60, p.m[2], 14);
     svg += '<rect y="345" width="800" height="155" fill="url(#' + id + 'w)"/>';
     if (p.sun) {
@@ -1016,6 +1022,22 @@ function makeScene(preset, houseType, seed, houseX) {
             Math.round(40 + rand() * 90) +
             '" height="2" fill="#fff" opacity=".16"/>';
     }
+    // Richer water: the house mirrored in the lake, a glow around the windows, light on the water and a soft mist
+    let warm = ["dusk", "night", "gold", "dawn"].includes(preset);
+    svg +=
+        "<defs>" +
+        '<linearGradient id="' + id + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+        '<mask id="' + id + 'm"><rect x="0" y="352" width="800" height="110" fill="url(#' + id + 'f)"/></mask>' +
+        '<radialGradient id="' + id + 'h"><stop offset="0" stop-color="' + p.glow + '" stop-opacity="' + (warm ? ".55" : ".25") + '"/><stop offset="1" stop-color="' + p.glow + '" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="' + id + 'k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p.glow + '" stop-opacity=".45"/><stop offset="1" stop-color="' + p.glow + '" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="' + id + 'x" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p.cloud + '" stop-opacity="0"/><stop offset=".5" stop-color="' + p.cloud + '" stop-opacity=".38"/><stop offset="1" stop-color="' + p.cloud + '" stop-opacity="0"/></linearGradient>' +
+        "</defs>" +
+        '<rect class="mist" x="-100" y="292" width="1000" height="70" fill="url(#' + id + 'x)"/>' +
+        '<rect class="streak" x="' + (hx - 70) + '" y="356" width="140" height="80" fill="url(#' + id + 'k)" opacity="' + (warm ? ".65" : ".28") + '"/>' +
+        '<g mask="url(#' + id + 'm)" opacity=".5"><g transform="translate(0,704) scale(1,-1)">' +
+        houseShape(houseType, hx, 352, p.glow).replace(/ class="(?:win|smoke)"/g, "") +
+        "</g></g>" +
+        '<ellipse class="halo" cx="' + hx + '" cy="322" rx="150" ry="70" fill="url(#' + id + 'h)"/>';
     svg +=
         '<g class="layer" data-depth="18"><ellipse cx="' +
         hx +
@@ -1091,6 +1113,21 @@ document.querySelectorAll("[data-photos]").forEach(function(box) {
 });
 
 
+// Safety net for pages saved from an older version: load the two fonts and give the logo its italic Nest
+if (!document.querySelector('link[href*="Playfair"]')) {
+    let fontLink = document.createElement("link");
+    fontLink.rel = "stylesheet";
+    fontLink.href =
+        "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..600;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap";
+    document.head.appendChild(fontLink);
+}
+document.querySelectorAll(".logo").forEach(function(logo) {
+    if (!logo.querySelector("em")) {
+        let icon = logo.querySelector("i");
+        logo.innerHTML = (icon ? icon.outerHTML + " " : "") + "<span>Stay<em>Nest</em></span>";
+    }
+});
+
 // Navbar
 let navbar = document.getElementById("navbar");
 let navLinks = document.getElementById("navLinks");
@@ -1127,10 +1164,21 @@ if (navLinks) {
 }
 // Dark mode button
 let themeBtn = document.getElementById("themeBtn");
+// The switch holds a sliding knob and two small icons (sun and moon)
+let themeIcons =
+    '<span class="knob"></span>' +
+    '<svg class="ic sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' +
+    '<svg class="ic moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
 function applyTheme(t) {
     document.documentElement.dataset.theme = t;
     if (themeBtn) {
-        themeBtn.innerHTML = t === "dark" ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        if (themeBtn.children.length === 0) {
+            themeBtn.innerHTML = themeIcons;
+        }
+        themeBtn.setAttribute("aria-pressed", t === "dark");
+        themeBtn.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+        themeBtn.setAttribute("title", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
     }
 }
 applyTheme(DB.get("theme", "light"));
@@ -1138,7 +1186,12 @@ if (themeBtn) {
     themeBtn.addEventListener("click", function() {
         let t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
         DB.set("theme", t);
+        // Colours fade smoothly for a moment while the theme changes
+        document.documentElement.classList.add("theme-fade");
         applyTheme(t);
+        setTimeout(function() {
+            document.documentElement.classList.remove("theme-fade");
+        }, 700);
     });
 }
 // Phone menu button
@@ -3022,7 +3075,7 @@ if (window.gsap && window.ScrollTrigger) {
         );
     });
 
-    // Home: the country row stays in place while you scroll and slides sideways
+    // Home: the country row slides sideways while you scroll past it
     gsap.matchMedia().add("(min-width: 851px) and (prefers-reduced-motion: no-preference)", function() {
         let track = document.getElementById("hTrack");
         if (!track) {
@@ -3039,14 +3092,10 @@ if (window.gsap && window.ScrollTrigger) {
             ease: "none",
             scrollTrigger: {
                 trigger: "#hscroll",
-                start: "top top",
-                end: function() {
-                    return "+=" + distance();
-                },
-                pin: true,
+                start: "top 85%",
+                end: "bottom 15%",
                 scrub: 1,
                 invalidateOnRefresh: true,
-                refreshPriority: 1,
             },
         });
         gsap.from(".hcard", {
@@ -3162,6 +3211,10 @@ if (window.gsap && window.ScrollTrigger) {
                 { x: -120 },
                 { x: 960, duration: "random(26,40)", repeat: -1, ease: "none", stagger: 3 },
             );
+            gsap.to(svg.querySelectorAll(".halo"), { opacity: 0.55, duration: 2.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
+            gsap.to(svg.querySelectorAll(".streak"), { scaleY: 1.12, opacity: 0.4, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1, transformOrigin: "50% 0%" });
+            gsap.fromTo(svg.querySelectorAll(".mist"), { x: -40 }, { x: 40, duration: 18, ease: "sine.inOut", yoyo: true, repeat: -1 });
+            gsap.to(svg.querySelectorAll(".aurora"), { x: 50, scaleY: 1.25, opacity: 0.4, duration: 7, ease: "sine.inOut", yoyo: true, repeat: -1, transformOrigin: "50% 100%" });
             gsap.to(svg.querySelectorAll(".fly"), {
                 x: "random(-40,40)",
                 y: "random(-30,30)",

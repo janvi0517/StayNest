@@ -1639,7 +1639,7 @@ td button.warn{
 .content{
     max-width: 51.25rem;
     margin: 0 auto;
-    padding: 3.75rem var(--side);
+    padding: 3.75rem 1.5rem;
 }
 
 .content h2{
@@ -1994,12 +1994,8 @@ details.faq p{
 }
 
 .hscroll{
-    padding: 3.75rem 0;
+    padding: 4.5rem 0 4rem;
     overflow: hidden;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
 }
 
 .hscroll .title,
@@ -2464,8 +2460,7 @@ footer .copy{
 
 
 /* curved bottom edges on the big picture headers */
-.hero,
-.page-hero{
+.hero{
     border-radius: 0 0 50% 50% / 0 0 3.125rem 3.125rem;
 }
 
@@ -2484,7 +2479,7 @@ footer .copy{
 
 /* the country row becomes a dark stage */
 .hscroll{
-    background: radial-gradient(circle at 15% 0%, #1d4258 0%, transparent 55%), var(--navy);
+    background: radial-gradient(ellipse 60% 70% at 50% 0%, #1d4258cc 0%, transparent 70%), var(--navy);
     color: #fff;
     margin-top: 2.5rem;
 }
@@ -2689,7 +2684,7 @@ body.plain #navbar::after{
 footer{
     position: relative;
     margin-top: 0;
-    background: radial-gradient(60rem 18rem at 12% 0%, #1d4258cc 0%, transparent 62%), radial-gradient(36rem 14rem at 100% 100%, #f4b04a1c, transparent 62%), var(--navy);
+    background: radial-gradient(ellipse 60% 100% at 50% 0%, #1d4258aa 0%, transparent 70%), radial-gradient(36rem 14rem at 100% 100%, #f4b04a1c, transparent 62%), var(--navy);
 }
 
 footer::before{
@@ -2782,7 +2777,7 @@ body.plain #navbar{
 
 .marquee,
 .marquee + .band{
-    background: radial-gradient(40rem 14rem at 20% 0%, #1d4258cc, transparent 65%), var(--navy);
+    background: radial-gradient(ellipse 55% 110% at 50% 0%, #1d4258b3, transparent 72%), var(--navy);
 }
 
 .marquee + .band{
@@ -2921,11 +2916,11 @@ body.plain #navbar{
 
 /* dark bands with a fine dotted pattern */
 .marquee{
-    background: radial-gradient(#ffffff14 1px, transparent 1.2px) 0 0 / 1.625rem 1.625rem, radial-gradient(40rem 14rem at 20% 0%, #1d4258cc, transparent 65%), var(--navy);
+    background: radial-gradient(#ffffff29 1px, transparent 1.4px) 0 0 / 1.5rem 1.5rem, radial-gradient(#f4b04a73 1.3px, transparent 1.9px) 0.75rem 0.75rem / 4.5rem 4.5rem, radial-gradient(ellipse 55% 110% at 50% 0%, #1d4258b3, transparent 72%), var(--navy);
 }
 
 .marquee + .band{
-    background: radial-gradient(#ffffff14 1px, transparent 1.2px) 0 0 / 1.625rem 1.625rem, var(--navy);
+    background: radial-gradient(#ffffff29 1px, transparent 1.4px) 0 0 / 1.5rem 1.5rem, radial-gradient(#f4b04a73 1.3px, transparent 1.9px) 0.75rem 0.75rem / 4.5rem 4.5rem, var(--navy);
 }
 
 .banner h2 em{
@@ -2952,8 +2947,8 @@ body.plain #navbar{
 /* footer: dots, a big faint watermark and soft light */
 footer{
     overflow: hidden;
-    padding-bottom: 8rem;
-    background: radial-gradient(#ffffff0f 1px, transparent 1.2px) 0 0 / 1.625rem 1.625rem, radial-gradient(60rem 18rem at 12% 0%, #1d4258cc 0%, transparent 62%), radial-gradient(36rem 14rem at 100% 100%, #f4b04a24, transparent 62%), var(--navy);
+    padding-bottom: 2rem;
+    background: radial-gradient(#ffffff29 1px, transparent 1.4px) 0 0 / 1.5rem 1.5rem, radial-gradient(#f4b04a73 1.3px, transparent 1.9px) 0.75rem 0.75rem / 4.5rem 4.5rem, radial-gradient(ellipse 60% 100% at 50% 0%, #1d4258aa 0%, transparent 70%), radial-gradient(ellipse 50% 60% at 50% 100%, #f4b04a1a, transparent 70%), var(--navy);
 }
 
 footer > *{
@@ -2961,19 +2956,23 @@ footer > *{
     z-index: 1;
 }
 
-footer::after{
-    content: "StayNest";
+.watermark{
     position: absolute;
     left: 50%;
-    bottom: -0.1em;
-    transform: translateX(-50%);
-    font: italic 400 clamp(4rem, 9vw, 9rem) / 1 "Playfair Display", serif;
+    top: 50%;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    font: italic 400 clamp(6rem, 17vw, 17rem) / 1 "Playfair Display", serif;
     letter-spacing: -0.02em;
     white-space: nowrap;
     color: transparent;
-    -webkit-text-stroke: 1px #ffffff26;
+    -webkit-text-stroke: 1px #ffffff1c;
     pointer-events: none;
     user-select: none;
+}
+
+.watermark em{
+    -webkit-text-stroke: 1px #f4b04a3a;
 }
 
 /* sign in page: soft colour behind the form and a card for the form */
@@ -3005,7 +3004,7 @@ footer::after{
         padding: 1.5rem;
     }
 
-    footer::after{
+    .watermark{
         font-size: 4rem;
     }
 }
